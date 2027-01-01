@@ -32,7 +32,7 @@
     <div class="header-container d-flex flex-column align-items-start">
       <div class="sidebar-head">
         <a href="index.html" class="site-logo" aria-label="Naveen Vanga Home">
-          <span class="badge-logo"><img src="assets/img/profile.jpg" alt="Naveen Vanga" class="img-fluid logo-img"></span>
+          <span class="badge-logo"><img src="assets/img/profile.png?v=nv26" alt="Naveen Vanga" class="img-fluid logo-img"></span>
         </a>
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
           <span class="theme-toggle-icon" aria-hidden="true">${svg("sun")}</span>

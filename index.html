@@ -74,7 +74,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=nv45" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv54" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
@@ -150,8 +150,9 @@
                 </div>
                 <div class="hero-visual">
                   <div class="liquid-portrait">
-                    <div class="liquid-blob-frame">
-                      <img src="assets/img/profile.jpg" alt="Naveen Vanga">
+                    <div class="liquid-blob-frame particle-portrait">
+                      <img src="assets/img/profile.png?v=nv26" alt="Naveen Vanga">
+                      <canvas class="particle-canvas" aria-hidden="true"></canvas>
                     </div>
                     <div class="hero-chip">Senior Frontend · UI/UX · Hyderabad</div>
                   </div>
@@ -1107,15 +1108,17 @@ naveen8657@gmail.com · 9959559855 · Hyderabad, India</code></pre>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 
   <!-- Main JS Files -->
   <script src="assets/js/icons.js?v=nv2"></script>
-  <script src="assets/js/sidebar.js?v=nv10"></script>
+  <script src="assets/js/sidebar.js?v=nv11"></script>
   <script src="assets/js/theme.js?v=nv9"></script>
   <script src="assets/js/main.js?v=nv3"></script>
   <script src="assets/js/contact-form.js"></script>
   <script src="assets/js/cmd-terminal.js?v=nv4"></script>
   <script src="assets/js/liquid.js?v=nv5"></script>
+  <script src="assets/js/particle-portrait.js?v=nv29"></script>
   <script src="assets/js/tech-orbit.js?v=nv63"></script>
 
 </body>

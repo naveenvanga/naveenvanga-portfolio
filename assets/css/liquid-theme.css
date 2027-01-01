@@ -711,11 +711,14 @@ section,
   position: relative;
   display: grid;
   place-items: center;
+  perspective: 980px;
+  padding-right: 18px;
+  box-sizing: border-box;
 }
 
 .liquid-portrait {
-  width: min(100%, 420px);
-  aspect-ratio: 1;
+  width: min(100%, 400px);
+  aspect-ratio: 748 / 819;
   position: relative;
 }
 
@@ -734,6 +737,47 @@ section,
   height: 100%;
   object-fit: cover;
   transform: scale(1.08);
+}
+
+.liquid-blob-frame.particle-portrait {
+  --look-x: 0;
+  --look-y: 0;
+  position: relative;
+  overflow: visible;
+  border-radius: 0;
+  animation: none;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+}
+
+.liquid-blob-frame.particle-portrait img {
+  opacity: 0;
+  transform: none;
+  object-fit: contain;
+}
+
+.liquid-blob-frame.particle-portrait.is-fallback img {
+  opacity: 1;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(8, 28, 58, 0.22));
+}
+
+html.light-theme .particle-canvas {
+  filter: drop-shadow(0 12px 18px rgba(10, 32, 72, 0.16));
+}
+
+.liquid-blob-frame.particle-portrait.is-fallback .particle-canvas {
+  display: none;
 }
 
 .hero-chip {
@@ -1715,7 +1759,7 @@ section,
   }
 
   .liquid-portrait {
-    width: min(72vw, 320px);
+    width: min(72vw, 300px);
   }
 }
 
