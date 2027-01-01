@@ -34,14 +34,33 @@
     }
     layer.appendChild(el);
     card.dataset.orbitIndex = String(index);
+    const category = card.closest(".skills-category");
     return {
       card: card,
       source: source,
       el: el,
+      category: category,
+      categoryIndex: 0,
+      localIndex: 0,
       settled: false,
+      flying: false,
+      returning: false,
+      flyFrom: null,
+      flyAt: 0,
+      returnFrom: null,
+      returnAt: 0,
+      queuedReturn: false,
       flip: null,
       settleId: 0
     };
+  });
+
+  const categories = Array.from(document.querySelectorAll("#skills .skills-category"));
+  const sectionStartedAt = categories.map(function () { return 0; });
+  items.forEach(function (item) {
+    item.categoryIndex = Math.max(0, categories.indexOf(item.category));
+    const cards = item.category ? Array.from(item.category.querySelectorAll(".skill-card")) : [];
+    item.localIndex = Math.max(0, cards.indexOf(item.card));
   });
 
   let trigger = null;
@@ -683,48 +702,47 @@
     });
   }
 
-  function finishSettle(item, settleId) {
-    if (settleId && item.settleId !== settleId) return;
-    if (liveProgress() < 0.9) return;
+  const flyEase = window.gsap ? gsap.parseEase("power2.inOut") : function (t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  };
+  const FLY_MS = 700;
+  const RETURN_MS = 680;
+
+  function skillsOutOfView() {
+    return skills.getBoundingClientRect().top > window.innerHeight * 0.92;
+  }
+
+  function categoryShown(index) {
+    const category = categories[index];
+    if (!category) return false;
+    const rect = category.getBoundingClientRect();
+    return rect.top < window.innerHeight + 8 && rect.bottom > 48;
+  }
+
+  function sectionReady(index, now) {
+    if (!categoryShown(index)) return false;
+    if (index === 0) return true;
+    if (!sectionStartedAt[index - 1]) return false;
+    return now - sectionStartedAt[index - 1] >= 280;
+  }
+
+  function currentPose(item, fallback) {
+    const rect = item.el.getBoundingClientRect();
+    if (!rect.width) return fallback;
+    return { x: rect.left, y: rect.top, size: rect.width };
+  }
+
+  function finishSettle(item) {
     if (item.flip) {
       item.flip.kill();
       item.flip = null;
     }
+    item.flying = false;
+    item.returning = false;
+    item.flyFrom = null;
     clearFlipProps(item.el);
     place(item, destRect(item), 0);
     setSettled(item, true);
-  }
-
-  function springSettle(item) {
-    const dest = destRect(item);
-    const settleId = ++item.settleId;
-    const offscreen = dest.y > window.innerHeight + 40 || dest.y + dest.size < -40;
-    if (!window.Flip || offscreen) {
-      finishSettle(item, settleId);
-      return;
-    }
-    const state = Flip.getState(item.el);
-    place(item, { x: dest.x, y: dest.y, size: dest.size, rotation: 0 }, 1);
-    try {
-      item.flip = Flip.from(state, {
-        duration: 0.46,
-        ease: "back.out(1.7)",
-        absolute: true,
-        onComplete: function () {
-          item.flip = null;
-          finishSettle(item, settleId);
-        },
-        onInterrupt: function () {
-          item.flip = null;
-          if (liveProgress() >= 0.9) finishSettle(item, settleId);
-        }
-      });
-    } catch (error) {
-      finishSettle(item, settleId);
-    }
-    window.setTimeout(function () {
-      if (!item.settled) finishSettle(item, settleId);
-    }, 640);
   }
 
   function releaseSettle(item) {
@@ -733,9 +751,22 @@
       item.flip.kill();
       item.flip = null;
     }
+    item.flying = false;
+    item.flyFrom = null;
+    item.queuedReturn = false;
     setSettled(item, false);
     item.el.classList.remove("is-settled");
     clearFlipProps(item.el);
+  }
+
+  function beginReturn(item) {
+    const dest = destRect(item);
+    const from = item.settled ? dest : currentPose(item, dest);
+    place(item, from, 1);
+    releaseSettle(item);
+    item.returning = true;
+    item.returnFrom = from;
+    item.returnAt = performance.now();
   }
 
   function trainPose(index, start, rail, curve, progress, settleStart) {
@@ -792,7 +823,11 @@
     const rail = railLayout();
     const curve = snakeCurve(rail);
     const settleStart = compact ? 0.78 : 0.82;
-    const settleEase = gsap.parseEase("power3.inOut");
+    const now = performance.now();
+    const leaving = skillsOutOfView();
+    if (leaving) {
+      for (let i = 0; i < sectionStartedAt.length; i += 1) sectionStartedAt[i] = 0;
+    }
 
     items.forEach(function (item, index) {
       const start = halo[index];
@@ -800,32 +835,82 @@
       if (!start) return;
 
       const poseOnRail = trainPose(index, start, rail, curve, progress, settleStart);
-      const settleT = settleEase(staggered(phase(progress, settleStart, 0.97), index, 0.16));
 
-      let pose;
-      if (settleT <= 0) {
-        pose = poseOnRail;
-      } else {
-        pose = {
-          x: lerp(poseOnRail.x, dest.x, settleT),
-          y: lerp(poseOnRail.y, dest.y, settleT),
-          size: lerp(poseOnRail.size, dest.size, settleT),
+      if (leaving && item.flying && !item.returning) {
+        beginReturn(item);
+      } else if (leaving && item.settled && !item.returning) {
+        if (!item.queuedReturn) {
+          item.queuedReturn = true;
+          item.returnAt = now + (categories.length - 1 - item.categoryIndex) * 80 + item.localIndex * 18;
+        }
+        if (now >= item.returnAt) beginReturn(item);
+        else {
+          place(item, dest, 0);
+          return;
+        }
+      } else if (!leaving && sectionReady(item.categoryIndex, now)) {
+        item.queuedReturn = false;
+        if (!sectionStartedAt[item.categoryIndex]) sectionStartedAt[item.categoryIndex] = now;
+        if (item.returning) {
+          item.returning = false;
+          item.returnFrom = null;
+        }
+        if (!item.settled && !item.flying) {
+          item.flying = true;
+          item.flyFrom = null;
+          item.flyAt = now + item.localIndex * 28;
+        }
+      } else if (!leaving) {
+        item.queuedReturn = false;
+      }
+
+      if (item.returning) {
+        const t = flyEase(clamp01((now - item.returnAt) / RETURN_MS));
+        const from = item.returnFrom || dest;
+        const pose = {
+          x: lerp(from.x, poseOnRail.x, t),
+          y: lerp(from.y, poseOnRail.y, t),
+          size: lerp(from.size, poseOnRail.size, t),
           rotation: 0,
           scale: 1
         };
-      }
-
-      const shouldSettle = progress >= 0.985 && settleT >= 0.98;
-      if (shouldSettle) {
-        if (!item.settled) {
-          place(item, { x: dest.x, y: dest.y, size: dest.size, rotation: 0 }, 0);
-          setSettled(item, true);
+        if (t >= 1) {
+          item.returning = false;
+          item.returnFrom = null;
         }
+        place(item, pose, 1);
         return;
       }
 
-      if (item.settled || item.flip) releaseSettle(item);
-      if (progress > 0.015 && settleT < 0.95 && portraitOnScreen()) {
+      if (item.flying) {
+        if (now < item.flyAt) {
+          place(item, poseOnRail, 1);
+          return;
+        }
+        if (!item.flyFrom) item.flyFrom = currentPose(item, poseOnRail);
+        const t = flyEase(clamp01((now - item.flyAt) / FLY_MS));
+        const pose = {
+          x: lerp(item.flyFrom.x, dest.x, t),
+          y: lerp(item.flyFrom.y, dest.y, t),
+          size: lerp(item.flyFrom.size, dest.size, t),
+          rotation: 0,
+          scale: 1
+        };
+        if (t >= 1) {
+          finishSettle(item);
+          return;
+        }
+        place(item, pose, 1);
+        return;
+      }
+
+      if (item.settled) {
+        place(item, dest, 0);
+        return;
+      }
+
+      let pose = poseOnRail;
+      if (progress > 0.015 && portraitOnScreen()) {
         const frame = blob.getBoundingClientRect();
         const overlapsPortrait = pose.x < frame.right - 2 && pose.x + pose.size > frame.left + 2 && pose.y < frame.bottom - 2 && pose.y + pose.size > Math.max(frame.top, 0) + 2;
         if (overlapsPortrait) {
@@ -835,9 +920,9 @@
       const viewW = document.documentElement.clientWidth || window.innerWidth;
       if (pose.x + pose.size > viewW - 3) pose.x = viewW - pose.size - 3;
       if (pose.x < 3) pose.x = 3;
-      const hideForControl = progress > 0.03 && settleT < 0.2 && hitsHeaderControl(pose);
+      const hideForControl = progress > 0.03 && hitsHeaderControl(pose);
       const onRail = pose.x >= rail.x - 10;
-      const hideForContent = progress > 0.015 && settleT < 0.2 && !onRail && hitsContent(pose);
+      const hideForContent = progress > 0.015 && !onRail && hitsContent(pose);
       place(item, pose, hideForControl || hideForContent ? 0 : 1);
     });
   }
