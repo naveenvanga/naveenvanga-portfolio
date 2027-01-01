@@ -3262,6 +3262,45 @@ html.light-theme .ppt-thumb {
   }
 }
 
+body.index-page.tech-orbit-on .main {
+  padding-right: 156px;
+  box-sizing: border-box;
+}
+
+body.index-page.tech-orbit-on .scroll-top {
+  right: 108px;
+}
+
+@media (max-width: 1199px) {
+  body.index-page.tech-orbit-on .main {
+    padding-right: 132px;
+  }
+
+  body.index-page.tech-orbit-on .scroll-top {
+    right: 92px;
+  }
+}
+
+@media (max-width: 991px) {
+  body.index-page.tech-orbit-on .main {
+    padding-right: 92px;
+  }
+
+  body.index-page.tech-orbit-on .scroll-top {
+    right: 78px;
+  }
+}
+
+@media (max-width: 575px) {
+  body.index-page.tech-orbit-on .main {
+    padding-right: 78px;
+  }
+
+  body.index-page.tech-orbit-on .scroll-top {
+    right: 66px;
+  }
+}
+
 .tech-orbit {
   position: fixed;
   inset: 0;

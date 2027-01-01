@@ -50,7 +50,34 @@
   let shownProgress = 0;
   let entered = false;
   let cachedHalo = [];
-  let cachedFall = [];
+  let haloOffsets = [];
+  let cachedSnakeOrigin = null;
+
+  function rememberHalo(positions) {
+    const frame = blob.getBoundingClientRect();
+    const cx = frame.left + frame.width / 2;
+    const cy = frame.top + frame.height / 2;
+    cachedHalo = positions;
+    haloOffsets = positions.map(function (pos) {
+      return { dx: pos.x - cx, dy: pos.y - cy, size: pos.size };
+    });
+  }
+
+  function haloFromOffsets() {
+    if (!haloOffsets.length) return haloLayout();
+    const frame = blob.getBoundingClientRect();
+    const cx = frame.left + frame.width / 2;
+    const cy = frame.top + frame.height / 2;
+    const viewW = document.documentElement.clientWidth || window.innerWidth;
+    return haloOffsets.map(function (offset) {
+      return {
+        x: Math.max(4, Math.min(viewW - offset.size - 4, cx + offset.dx)),
+        y: cy + offset.dy,
+        size: offset.size,
+        rotation: 0
+      };
+    });
+  }
 
   function isCompact() {
     return window.innerWidth < 992;
@@ -99,25 +126,267 @@
   }
 
   function contentRight() {
-    const nodes = document.querySelectorAll("#hero .container, #about .container, #skills .container, .main .container");
+    const nodes = document.querySelectorAll(
+      "#hero .container, #about .container, #skills .container, .main .container, .liquid-blob-frame, .hero-chip, .hero .work-mock, .hero .cmd-panel, #skills .skill-card"
+    );
     let right = 0;
     nodes.forEach(function (node) {
       const rect = node.getBoundingClientRect();
-      if (rect.width) right = Math.max(right, rect.right);
+      if (!rect.width || !rect.height) return;
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      right = Math.max(right, rect.right);
     });
     return right || Math.min(window.innerWidth - 24, 1120);
   }
 
-  function rightLane() {
-    const left = contentRight() + 3;
-    const right = window.innerWidth - 4;
-    const width = right - left;
+  function headerControls() {
+    return Array.from(document.querySelectorAll(".header-toggle, .theme-toggle")).filter(function (node) {
+      const style = getComputedStyle(node);
+      return style.display !== "none" && style.visibility !== "hidden";
+    });
+  }
+
+  function hitsContent(pose) {
+    const box = boxAt(pose.x, pose.y, pose.size);
+    const nodes = document.querySelectorAll(
+      ".hero-text, .hero-chip, .hero .work-mock, .hero .cmd-panel, .hero-actions, #about .container, #skills .container, #experience .container, #portfolio .container, #contact .container"
+    );
+    return Array.from(nodes).some(function (node) {
+      const rect = node.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2 || rect.bottom < 0 || rect.top > window.innerHeight) return false;
+      return overlaps(box, rect, 4);
+    });
+  }
+
+  function hitsHeaderControl(pose) {
+    const box = boxAt(pose.x, pose.y, pose.size);
+    const controls = headerControls().concat(
+      Array.from(document.querySelectorAll(".scroll-top.active, #scroll-top.active"))
+    );
+    return controls.some(function (control) {
+      const style = getComputedStyle(control);
+      if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) < 0.05) return false;
+      return overlaps(box, control.getBoundingClientRect(), 4);
+    });
+  }
+
+  function railLayout() {
+    const compact = isCompact();
+    const cols = 2;
+    const edgePad = compact ? 22 : 28;
+    const gap = compact ? 5 : 7;
+    const preferred = compact ? 16 : 26;
+    const viewW = document.documentElement.clientWidth || window.innerWidth;
+    const content = contentRight();
+    const laneLeft = content + 8;
+    const laneRight = viewW - edgePad;
+    const laneWidth = Math.max(0, laneRight - laneLeft);
+    let size = Math.min(preferred, Math.floor((laneWidth - gap) / cols));
+    size = Math.max(compact ? 13 : 16, size);
+    const railWidth = cols * size + (cols - 1) * gap;
+    let leftX = viewW - railWidth - edgePad;
+    if (leftX < laneLeft) {
+      size = Math.max(12, Math.floor((Math.max(28, laneRight - laneLeft) - gap) / cols));
+      leftX = Math.max(laneLeft, viewW - (cols * size + (cols - 1) * gap) - edgePad);
+    }
+    const rightX = leftX + size + gap;
+    const centerX = leftX + (cols * size + (cols - 1) * gap) / 2;
+
+    let startY = compact ? 18 : 24;
+    headerControls().forEach(function (control) {
+      const controlRect = control.getBoundingClientRect();
+      if (controlRect.width && controlRect.left < rightX + size + 8 && controlRect.right > leftX - 8) {
+        startY = Math.max(startY, Math.round(controlRect.bottom + 10));
+      }
+    });
+    const step = size + gap;
+    const visibleCount = Math.max(5, Math.min(compact ? 7 : 9, Math.floor((window.innerHeight * 0.4) / step)));
+    const leadY = startY + (visibleCount - 1) * step;
+
     return {
-      left: left,
-      right: right,
-      width: width,
-      usable: width >= 12 && window.innerWidth >= 992
+      x: leftX,
+      rightX: rightX,
+      centerX: centerX,
+      size: size,
+      gap: gap,
+      step: step,
+      cols: cols,
+      railWidth: cols * size + (cols - 1) * gap,
+      startY: startY,
+      leadY: leadY,
+      visibleCount: visibleCount,
+      content: content
     };
+  }
+
+  function cubicPoint(t, p0, p1, p2, p3) {
+    const u = 1 - t;
+    return {
+      x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+      y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
+    };
+  }
+
+  function snakeOrigin(rail) {
+    if (!portraitOnScreen()) {
+      cachedSnakeOrigin = {
+        x: rail.centerX,
+        y: rail.startY + rail.size / 2
+      };
+      return cachedSnakeOrigin;
+    }
+    const frame = blob.getBoundingClientRect();
+    const minY = rail.startY + rail.size / 2;
+    const visibleTop = Math.max(frame.top, minY);
+    const visibleBottom = Math.min(frame.bottom, window.innerHeight - 8);
+    const visibleHeight = Math.max(rail.size * 2, visibleBottom - visibleTop);
+    const sideY = visibleTop + Math.max(rail.size + 18, visibleHeight * 0.46);
+    const sideX = frame.right + 16 + rail.railWidth / 2;
+    cachedSnakeOrigin = {
+      x: Math.max(frame.right + rail.size + 8, Math.min(rail.centerX - 42, sideX)),
+      y: Math.max(minY, Math.min(sideY, Math.max(minY, visibleBottom - rail.size)))
+    };
+    return cachedSnakeOrigin;
+  }
+
+  function snakeCurve(rail) {
+    const start = snakeOrigin(rail);
+    const bend = isCompact() ? 156 : 188;
+    const end = {
+      x: rail.centerX,
+      y: start.y + bend
+    };
+    const reach = Math.max(48, end.x - start.x);
+    const p1 = {
+      x: start.x + reach * 0.62,
+      y: start.y + bend * 0.1
+    };
+    const p2 = {
+      x: end.x - 6,
+      y: start.y + bend * 0.52
+    };
+    const samples = [{ x: start.x, y: start.y, d: 0 }];
+    let length = 0;
+    let prev = start;
+    for (let i = 1; i <= 48; i += 1) {
+      const point = cubicPoint(i / 48, start, p1, p2, end);
+      point.y = Math.max(start.y, point.y);
+      length += Math.hypot(point.x - prev.x, point.y - prev.y);
+      samples.push({ x: point.x, y: point.y, d: length });
+      prev = point;
+    }
+    const viewW = document.documentElement.clientWidth || window.innerWidth;
+    const rightRoom = Math.max(0, viewW - 8 - (rail.rightX + rail.size));
+    const leftRoom = Math.max(0, rail.x - (rail.content + 10));
+    const room = Math.max(8, Math.min(isCompact() ? 18 : 28, leftRoom, rightRoom + 10));
+    return { samples: samples, length: Math.max(1, length), end: end, sway: room };
+  }
+
+  function pathPose(curve, dist) {
+    const held = Math.max(0, dist);
+    if (held >= curve.length) {
+      const drop = held - curve.length;
+      const sway = Math.sin(drop / 62) * (curve.sway || 0) * Math.min(1, drop / 20);
+      const dx = Math.cos(drop / 62) * (curve.sway || 0) / 62;
+      return { x: curve.end.x + sway, y: curve.end.y + drop, tx: dx, ty: 1 };
+    }
+    for (let i = 1; i < curve.samples.length; i += 1) {
+      const next = curve.samples[i];
+      if (held > next.d) continue;
+      const prev = curve.samples[i - 1];
+      const span = Math.max(0.001, next.d - prev.d);
+      const t = (held - prev.d) / span;
+      return {
+        x: lerp(prev.x, next.x, t),
+        y: lerp(prev.y, next.y, t),
+        tx: next.x - prev.x,
+        ty: next.y - prev.y
+      };
+    }
+    return { x: curve.end.x, y: curve.end.y, tx: 0, ty: 1 };
+  }
+
+  function pairPoint(rail, curve, dist, col, size) {
+    const point = pathPose(curve, dist);
+    const span = Math.hypot(point.tx, point.ty) || 1;
+    let nx = -point.ty / span;
+    let ny = point.tx / span;
+    if (nx < 0 || (Math.abs(nx) < 0.2 && ny > 0)) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const side = col === 0 ? -1 : 1;
+    const half = (rail.size + rail.gap) / 2;
+    return {
+      x: point.x + nx * half * side - size / 2,
+      y: point.y + ny * half * side - size / 2
+    };
+  }
+
+  function pointAlong(points, t) {
+    const lengths = [];
+    let total = 0;
+    for (let i = 1; i < points.length; i += 1) {
+      const dist = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+      lengths.push(dist);
+      total += dist;
+    }
+    if (total < 0.001) return { x: points[points.length - 1].x, y: points[points.length - 1].y };
+    let walk = clamp01(t) * total;
+    for (let i = 0; i < lengths.length; i += 1) {
+      if (walk > lengths[i] && i < lengths.length - 1) {
+        walk -= lengths[i];
+        continue;
+      }
+      const u = lengths[i] < 0.001 ? 1 : walk / lengths[i];
+      return {
+        x: lerp(points[i].x, points[i + 1].x, u),
+        y: lerp(points[i].y, points[i + 1].y, u)
+      };
+    }
+    return { x: points[points.length - 1].x, y: points[points.length - 1].y };
+  }
+
+  function routeClockwise(start, slot, t, size, rail, curve, dist, col) {
+    const frame = blob.getBoundingClientRect();
+    const cx = (frame.left + frame.right) / 2;
+    const cy = (frame.top + frame.bottom) / 2;
+    const sx = start.x + (start.size || size) / 2;
+    const sy = start.y + (start.size || size) / 2;
+    const exit = curve.samples[0];
+    let angle = Math.atan2(sy - cy, sx - cx);
+    let exitAngle = Math.atan2(exit.y - cy, exit.x - cx);
+    let delta = exitAngle - angle;
+    while (delta < 0) delta += Math.PI * 2;
+    const startRadius = Math.max(frame.width / 2 + size * 0.72, Math.hypot(sx - cx, sy - cy));
+    const exitRadius = Math.max(frame.width / 2 + size + 8, Math.hypot(exit.x - cx, exit.y - cy));
+    const points = [{ x: start.x, y: start.y }];
+    const topLimit = Math.max(rail.startY, frame.top + frame.height * 0.2);
+    if (sy < topLimit) {
+      points.push({
+        x: lerp(sx, exit.x, 0.55) - size / 2,
+        y: Math.max(sy, lerp(topLimit, exit.y, 0.45)) - size / 2
+      });
+      points.push({ x: exit.x - size / 2, y: exit.y - size / 2 });
+    } else {
+      const arcSteps = 10;
+      for (let i = 1; i <= arcSteps; i += 1) {
+        const u = i / arcSteps;
+        const a = angle + delta * u;
+        const radius = lerp(startRadius, exitRadius, u);
+        points.push({
+          x: cx + Math.cos(a) * radius - size / 2,
+          y: Math.max(topLimit, cy + Math.sin(a) * radius) - size / 2
+        });
+      }
+    }
+    const ropeSteps = 8;
+    for (let i = 1; i <= ropeSteps; i += 1) {
+      const ropeDist = dist * (i / ropeSteps);
+      points.push(pairPoint(rail, curve, ropeDist, col, size));
+    }
+    points.push({ x: slot.x, y: slot.y });
+    return pointAlong(points, t);
   }
 
   function destRect(item) {
@@ -230,9 +499,86 @@
         x: x,
         y: y,
         size: size,
-        rotation: (index % 7) * 4 - 12
+        rotation: 0
       });
     });
+
+    function clearHeroObstacles() {
+      const obstacles = Array.from(document.querySelectorAll(
+        ".hero-text, .hero-chip, .hero .work-mock, .hero .cmd-panel, .hero-actions, .theme-toggle, .header-toggle"
+      )).map(function (node) {
+        return node.getBoundingClientRect();
+      }).filter(function (rect) {
+        return rect.width > 2 && rect.height > 2;
+      });
+      const chipRect = chip ? chip.getBoundingClientRect() : null;
+      const used = [];
+
+      function hitsObstacle(x, y, size) {
+        return obstacles.some(function (rect) {
+          return overlaps(boxAt(x, y, size), rect, 6);
+        });
+      }
+
+      function slotBlocked(x, y, size) {
+        return hitsObstacle(x, y, size) || overlaps(boxAt(x, y, size), face, 2);
+      }
+
+      function takeSlot(size) {
+        const gap = size + 7;
+        const candidates = [];
+        const baseY = chipRect ? chipRect.bottom + 8 : frame.bottom + 8;
+        for (let row = 0; row < 6; row += 1) {
+          for (let col = 0; col < 4; col += 1) {
+            candidates.push({
+              x: frame.left + col * gap,
+              y: baseY + row * gap
+            });
+            candidates.push({
+              x: frame.left - size - 8,
+              y: frame.top + 8 + row * gap
+            });
+          }
+          candidates.push({
+            x: frame.left,
+            y: baseY + row * gap
+          });
+          candidates.push({
+            x: frame.left + gap,
+            y: baseY + row * gap
+          });
+        }
+        for (let i = 0; i < candidates.length; i += 1) {
+          const viewW = document.documentElement.clientWidth || window.innerWidth;
+          const x = Math.max(4, Math.min(viewW - size - 4, candidates[i].x));
+          const y = Math.max(4, Math.min(window.innerHeight - size - 4, candidates[i].y));
+          if (slotBlocked(x, y, size)) continue;
+          if (used.some(function (slot) { return Math.hypot(slot.x - x, slot.y - y) < gap - 1; })) continue;
+          used.push({ x: x, y: y });
+          return { x: x, y: y };
+        }
+        const viewW = document.documentElement.clientWidth || window.innerWidth;
+        const parkGap = size + 6;
+        const parkCol = used.length % 2;
+        const parkRow = Math.floor(used.length / 2);
+        const fallback = {
+          x: Math.max(4, Math.min(viewW - size - 4, frame.left + parkCol * parkGap)),
+          y: Math.max(64, Math.min(window.innerHeight - size - 4, (chipRect ? chipRect.bottom + 8 : frame.bottom + 8) + parkRow * parkGap))
+        };
+        used.push(fallback);
+        return fallback;
+      }
+
+      positions.forEach(function (pos) {
+        if (!hitsObstacle(pos.x, pos.y, pos.size)) {
+          used.push({ x: pos.x, y: pos.y });
+          return;
+        }
+        const slot = takeSlot(pos.size);
+        pos.x = slot.x;
+        pos.y = slot.y;
+      });
+    }
 
     function separateIcons() {
       for (let pass = 0; pass < 8; pass += 1) {
@@ -284,43 +630,12 @@
     clearPortraitRing();
     separateIcons();
     clearPortraitRing();
+    clearHeroObstacles();
 
-    return positions;
-  }
-
-  function fallLayout() {
-    const cols = 4;
-    const rows = Math.ceil(items.length / cols);
-    const lane = rightLane();
-    const gap = window.innerWidth < 768 ? 6 : 8;
-    const maxGridH = Math.max(180, window.innerHeight - 96);
-    const sizeFromHeight = Math.floor((maxGridH - gap * (rows - 1)) / rows);
-    let size = Math.max(22, Math.min(window.innerWidth < 768 ? 28 : 34, sizeFromHeight));
-    let zig = Math.round((size + gap) / 2);
-    if (lane.usable && lane.width >= 120) {
-      const fit = Math.floor((lane.width - 16 - gap * (cols - 1) - zig) / cols);
-      size = Math.max(22, Math.min(size, fit));
-      zig = Math.round((size + gap) / 2);
-    }
-    const gridW = cols * size + (cols - 1) * gap + zig;
-    const gridH = rows * size + (rows - 1) * gap;
-    let originX = window.innerWidth - gridW - 14;
-    if (lane.usable && lane.width >= gridW + 8) {
-      originX = lane.left + Math.max(4, (lane.width - gridW) / 2);
-    }
-    originX = Math.max(8, Math.min(window.innerWidth - gridW - 8, originX));
-    const originY = Math.max(72, Math.min(window.innerHeight - gridH - 18, (window.innerHeight - gridH) / 2));
-    const positions = [];
-
-    items.forEach(function (_, index) {
-      const col = index % cols;
-      const row = Math.floor(index / cols);
-      positions.push({
-        x: originX + (row % 2 === 1 ? zig : 0) + col * (size + gap),
-        y: originY + row * (size + gap),
-        size: size,
-        rotation: 0
-      });
+    const viewW = document.documentElement.clientWidth || window.innerWidth;
+    positions.forEach(function (pos) {
+      pos.x = Math.max(4, Math.min(viewW - pos.size - 4, pos.x));
+      pos.y = Math.max(4, Math.min(window.innerHeight - pos.size - 4, pos.y));
     });
 
     return positions;
@@ -423,45 +738,78 @@
     clearFlipProps(item.el);
   }
 
+  function trainPose(index, start, rail, curve, progress, settleStart) {
+    const formEnd = 0.12;
+    const pairCount = Math.ceil(items.length / 2);
+    const descendT = phase(Math.min(progress, settleStart), formEnd, settleStart);
+    const downTravel = Math.max(window.innerHeight * 0.72, 520);
+    const headDist = (pairCount - 1) * rail.step + descendT * (curve.length + downTravel);
+    const pair = Math.floor(index / 2);
+    const col = index % 2;
+    const dist = Math.max(0, headDist - pair * rail.step);
+    if (progress < 0.015) {
+      return {
+        x: start.x,
+        y: start.y,
+        size: start.size,
+        rotation: 0,
+        scale: 1
+      };
+    }
+    const slot = pairPoint(rail, curve, dist, col, rail.size);
+    const gatherT = portraitOnScreen()
+      ? phase(progress, 0.015, 0.055)
+      : phase(progress, 0.015, 0.08);
+    let moved;
+    if (gatherT >= 1) {
+      moved = slot;
+    } else if (!portraitOnScreen()) {
+      moved = { x: lerp(start.x, slot.x, gatherT), y: lerp(start.y, slot.y, gatherT) };
+    } else {
+      moved = routeClockwise(start, slot, gatherT, rail.size, rail, curve, dist, col);
+    }
+    return {
+      x: moved.x,
+      y: moved.y,
+      size: gatherT < 1 ? lerp(start.size, rail.size, gatherT) : rail.size,
+      rotation: 0,
+      scale: 1
+    };
+  }
+
   function render(progress) {
     lastProgress = progress;
-    const now = performance.now() / 1000;
     const compact = isCompact();
-    if (progress < 0.04 && portraitOnScreen()) cachedHalo = haloLayout();
-    const halo = cachedHalo.length ? cachedHalo : haloLayout();
-    if (!cachedFall.length) cachedFall = fallLayout();
-    const fall = cachedFall;
-    const fallEnd = compact ? 0.36 : 0.48;
-    const settleStart = compact ? 0.46 : 0.58;
-    const fallEase = gsap.parseEase("power2.inOut");
+    let halo;
+    if (progress < 0.012 && portraitOnScreen()) {
+      halo = haloLayout();
+      rememberHalo(halo);
+    } else if (portraitOnScreen() && haloOffsets.length) {
+      halo = haloFromOffsets();
+    } else {
+      halo = cachedHalo.length ? cachedHalo : haloLayout();
+    }
+    const rail = railLayout();
+    const curve = snakeCurve(rail);
+    const settleStart = compact ? 0.78 : 0.82;
     const settleEase = gsap.parseEase("power3.inOut");
 
     items.forEach(function (item, index) {
       const start = halo[index];
-      const dropped = fall[index];
       const dest = destRect(item);
-      if (!start || !dropped) return;
+      if (!start) return;
 
-      const fallT = fallEase(staggered(phase(progress, 0.04, fallEnd), index, 0.16));
-      const settleT = settleEase(staggered(phase(progress, settleStart, 0.96), index, 0.18));
-      const sideReady = clamp01((fallT - 0.82) / 0.18) * (1 - settleT);
-      const wave = Math.sin(now * 3.1 + index * 0.55);
-      const bounce = wave * 6 * sideReady;
+      const poseOnRail = trainPose(index, start, rail, curve, progress, settleStart);
+      const settleT = settleEase(staggered(phase(progress, settleStart, 0.97), index, 0.16));
 
       let pose;
       if (settleT <= 0) {
-        pose = {
-          x: lerp(start.x, dropped.x, fallT),
-          y: lerp(start.y, dropped.y, fallT) + bounce,
-          size: lerp(start.size, dropped.size, fallT),
-          rotation: lerp(start.rotation || 0, 0, fallT),
-          scale: 1 + Math.max(0, wave) * 0.06 * sideReady
-        };
+        pose = poseOnRail;
       } else {
         pose = {
-          x: lerp(dropped.x, dest.x, settleT),
-          y: lerp(dropped.y, dest.y, settleT),
-          size: lerp(dropped.size, dest.size, settleT),
+          x: lerp(poseOnRail.x, dest.x, settleT),
+          y: lerp(poseOnRail.y, dest.y, settleT),
+          size: lerp(poseOnRail.size, dest.size, settleT),
           rotation: 0,
           scale: 1
         };
@@ -477,7 +825,20 @@
       }
 
       if (item.settled || item.flip) releaseSettle(item);
-      place(item, pose, 1);
+      if (progress > 0.015 && settleT < 0.95 && portraitOnScreen()) {
+        const frame = blob.getBoundingClientRect();
+        const overlapsPortrait = pose.x < frame.right - 2 && pose.x + pose.size > frame.left + 2 && pose.y < frame.bottom - 2 && pose.y + pose.size > Math.max(frame.top, 0) + 2;
+        if (overlapsPortrait) {
+          pose.x = Math.max(pose.x, frame.right + 12 + (index % 2) * (pose.size + 5));
+        }
+      }
+      const viewW = document.documentElement.clientWidth || window.innerWidth;
+      if (pose.x + pose.size > viewW - 3) pose.x = viewW - pose.size - 3;
+      if (pose.x < 3) pose.x = 3;
+      const hideForControl = progress > 0.03 && settleT < 0.2 && hitsHeaderControl(pose);
+      const onRail = pose.x >= rail.x - 10;
+      const hideForContent = progress > 0.015 && settleT < 0.2 && !onRail && hitsContent(pose);
+      place(item, pose, hideForControl || hideForContent ? 0 : 1);
     });
   }
 
@@ -494,7 +855,7 @@
     if (entered) return;
     entered = true;
     const halo = haloLayout();
-    cachedHalo = halo;
+    rememberHalo(halo);
     items.forEach(function (item, index) {
       const start = halo[index];
       gsap.set(item.el, {
@@ -504,11 +865,11 @@
         height: start.size,
         opacity: 0,
         scale: 0.45,
-        rotation: start.rotation
+        rotation: 0
       });
     });
     gsap.to(items.map(function (item) { return item.el; }), {
-      y: function (i) { return haloLayout()[i].y; },
+      y: function (i) { return (cachedHalo[i] || haloLayout()[i]).y; },
       opacity: 1,
       scale: 1,
       duration: 0.62,
@@ -537,7 +898,6 @@
       scrub: 0.35,
       invalidateOnRefresh: true,
       onRefresh: function () {
-        cachedFall = fallLayout();
         lastProgress = liveProgress();
         if (!ticking) render(shownProgress || lastProgress);
       },
@@ -548,8 +908,10 @@
     });
 
     window.addEventListener("resize", function () {
-      if (portraitOnScreen()) cachedHalo = haloLayout();
-      cachedFall = fallLayout();
+      if (portraitOnScreen()) {
+        rememberHalo(haloLayout());
+        cachedSnakeOrigin = null;
+      }
       ScrollTrigger.refresh();
     });
     window.addEventListener("themechange", function () {
