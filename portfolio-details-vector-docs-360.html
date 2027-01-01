@@ -16,8 +16,9 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
     rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -28,44 +29,28 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=lightfix1" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
+    } catch (error) {}
+  </script>
 
 </head>
 
 <body class="portfolio-details-page">
+  <svg class="svg-filters" aria-hidden="true">
+    <filter id="liquid-glass">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" result="noise"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10"></feDisplacementMap>
+    </filter>
+  </svg>
+  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+  <div class="liquid-grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
-  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="header-container d-flex flex-column align-items-start">
-      <a href="index.html" class="site-logo" aria-label="N.V Home">
-        <span class="badge-logo"><img src="assets/img/profile.jpg" alt="N.V" class="img-fluid logo-img"></span>
-      </a>
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html#hero"><i class="bi bi-house navicon"></i>Home</a></li>
-          <li><a href="index.html#about"><i class="bi bi-person navicon"></i> About</a></li>
-
-          <li><a href="index.html#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-          <li><a href="index.html#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="social-links text-center">
-
-        <a href="mailto:naveen8657@gmail.com" class="gmail"><i class="bi bi-envelope"></i></a>
-        <a href="https://wa.me/919959559855?text=Hello%21%20I%27d%20like%20to%20discuss%20UI%2FUX%20design.%20This%20is%20a%20message%20from%20your%20portfolio%20site." target="_blank" rel="noopener" class="whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.facebook.com/vanganaveen" target="_blank" class="facebook"><i
-            class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/iam_naveenvanga/" target="_blank" class="instagram">
-          <i class="bi bi-instagram"></i></a>
-
-        <a href="https://www.linkedin.com/in/naveen-vanga-4bb7a7104/" target="_blank" class="linkedin"><i
-            class="bi bi-linkedin"></i></a>
-      </div>
-
-    </div>
-
-  </header>
+  <div id="site-sidebar-root"></div>
 
   <main class="main">
 
@@ -142,56 +127,43 @@
           </div>
 
           <div class="col-lg-12">
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>Project Overview</h2>
-              <p>
-                Mobile App that allows non-technical users to build, publish, and manage dynamic forms.
-                Supported surveys, workflows, approvals, and e-signatures with mobile-first design.
-              </p>
-              <div class="features mt-4">
-                <h3>Category</h3>
-                <div class="row gy-3">
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
-                      <i class="bi bi-check-circle-fill"></i>
-                      <h4>Challenges :</h4>
-                      <ul>
-                        <li>Legacy form tools were not optimized for mobile usage, causing high abandonment rates.</li>
-                        <li>Users struggled with form creation on small screens without drag-and-drop or preview
-                          options.</li>
-                        <li>Ensuring accessibility compliance while maintaining performance on mobile devices.</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
-                      <i class="bi bi-menu-button navicon"></i>
-                      <h4>Contributions :</h4>
-                      <ul>
-                        <li>Designed drag-and-drop form builder adapted for touch interactions.</li>
-                        <li>Created mobile-optimized templates with responsive grids, validation, and conditional logic.
-                        </li>
-                        <li>Integrated e-signature support and audit trails directly within mobile workflows.</li>
-                        <li>Prototyped and tested mobile form flows with HR, Finance, and Admissions teams.</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="600">
-                      <i class="bi bi-graph-up"></i>
-                      <h4>Impact:</h4>
-                      <ul>
-                        <li>Reduced form creation and approval time by 60% through mobile-first workflows.</li>
-                        <li>Increased adoption among non-technical users by 3x.</li>
-                        <li>Achieved full WCAG 2.1 AA compliance, ensuring inclusivity on mobile.</li>
-                        <li>Boosted organizational efficiency with real-time form submissions and tracking.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+            <div class="case-study">
+              <article class="case-panel">
+                <h2>Project overview</h2>
+                <p>Vector Docs 360 is a mobile application that allows non-technical users to build, publish, and manage dynamic forms. The experience supports surveys, workflows, approvals, and e-signatures with a mobile-first design for College of Southern Nevada and Oklahoma State University.</p>
+              </article>
+              <div class="case-grid">
+                <article>
+                  <h3>Role and scope</h3>
+                  <ul>
+                    <li>UI/UX Designer</li>
+                    <li>College of Southern Nevada</li>
+                    <li>Oklahoma State University</li>
+                  </ul>
+                </article>
+                <article>
+                  <h3>Responsibilities</h3>
+                  <ul>
+                    <li>Designed a drag-and-drop form builder adapted for touch interactions.</li>
+                    <li>Created mobile-optimized templates with responsive grids, validation, and conditional logic.</li>
+                    <li>Integrated e-signature support and audit trails within mobile workflows.</li>
+                    <li>Prototyped and tested mobile form flows with HR, Finance, and Admissions teams.</li>
+                  </ul>
+                </article>
+                <article>
+                  <h3>Design focus</h3>
+                  <ul>
+                    <li>Mobile-first form creation</li>
+                    <li>Surveys, approvals, and e-signatures</li>
+                    <li>Accessibility on smaller screens</li>
+                  </ul>
+                </article>
               </div>
+              <article class="case-panel">
+                <h2>Outcome</h2>
+                <p>The published case study records a 60% reduction in form creation and approval time, a threefold increase in adoption among non-technical users, and WCAG 2.1 AA compliance for the mobile experience.</p>
+                <a class="case-back" href="index.html#portfolio">Return to portfolio</a>
+              </article>
             </div>
           </div>
 
@@ -223,7 +195,13 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="assets/js/sidebar.js?v=sticky1"></script>
+  <script src="assets/js/theme.js?v=sticky1"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/liquid.js?v=lightfix1"></script>
 
 </body>
 

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280" role="img" aria-labelledby="naveenWalkTitle">
+  <title id="naveenWalkTitle">Naveen Vanga walking</title>
+  <defs>
+    <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#b9d8f5"/>
+      <stop offset="1" stop-color="#7eafd8"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e2b08a"/>
+      <stop offset="1" stop-color="#c88962"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#2a211c"/>
+      <stop offset="1" stop-color="#120d0b"/>
+    </linearGradient>
+  </defs>
+  <g class="walker">
+    <ellipse class="shadow" cx="90" cy="266" rx="38" ry="7" fill="rgba(0,0,0,.28)"/>
+    <g class="leg left-leg">
+      <path d="M78 168c-4 22-8 42-10 62 0 8 4 14 12 14h10c6 0 8-6 6-12-3-16-4-36-2-56z" fill="#1f2937"/>
+      <path d="M70 236h24c4 8 2 16-8 18H68c-6-2-6-12 2-18z" fill="#111827"/>
+    </g>
+    <g class="leg right-leg">
+      <path d="M96 168c8 20 16 40 22 58 2 8-2 14-10 16l-10 2c-6 0-8-6-6-12 4-16 2-38-2-58z" fill="#273244"/>
+      <path d="M102 236h26c6 8 2 16-8 18h-22c-6-2-4-12 4-18z" fill="#0b1220"/>
+    </g>
+    <g class="body">
+      <path d="M58 108c4-16 18-26 32-26s28 10 32 26l8 62c-16 10-48 10-64 0z" fill="url(#shirt)"/>
+      <path d="M78 86h24l-4 28H82z" fill="#f4f7fb"/>
+      <path d="M86 86l4 22 4-22" fill="none" stroke="#d7e6f5" stroke-width="2"/>
+      <circle cx="90" cy="118" r="2.2" fill="#6b8fb0"/>
+      <circle cx="90" cy="132" r="2.2" fill="#6b8fb0"/>
+      <circle cx="90" cy="146" r="2.2" fill="#6b8fb0"/>
+    </g>
+    <g class="arm left-arm">
+      <path d="M60 112c-12 16-20 34-22 50 0 8 6 12 12 8 8-12 16-30 22-48z" fill="url(#shirt)"/>
+      <circle cx="48" cy="168" r="8" fill="url(#skin)"/>
+    </g>
+    <g class="arm right-arm">
+      <path d="M120 112c12 16 20 34 22 50 0 8-6 12-12 8-8-12-16-30-22-48z" fill="#9ec4e6"/>
+      <circle cx="132" cy="168" r="8" fill="url(#skin)"/>
+    </g>
+    <g class="head">
+      <ellipse cx="90" cy="62" rx="26" ry="30" fill="url(#skin)"/>
+      <path d="M64 58c2-22 16-34 26-34 14 0 26 12 28 32-8-8-16-10-28-10-12 0-20 4-26 12z" fill="url(#hair)"/>
+      <path d="M66 70c2 8 4 12 4 12" fill="none" stroke="#2a211c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M114 70c-2 8-4 12-4 12" fill="none" stroke="#2a211c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M72 78c6 10 30 10 36 0-4 14-32 14-36 0z" fill="#3b2a22"/>
+      <ellipse cx="80" cy="62" rx="3.2" ry="4" fill="#1b1411"/>
+      <ellipse cx="100" cy="62" rx="3.2" ry="4" fill="#1b1411"/>
+      <path d="M84 74c4 3 8 3 12 0" fill="none" stroke="#9a5f45" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M78 86c6 6 18 6 24 0v8H78z" fill="#f4f7fb"/>
+    </g>
+  </g>
+  <style>
+    .left-leg { transform-origin: 84px 170px; animation: swingL 0.7s ease-in-out infinite; }
+    .right-leg { transform-origin: 98px 170px; animation: swingR 0.7s ease-in-out infinite; }
+    .left-arm { transform-origin: 68px 114px; animation: swingR 0.7s ease-in-out infinite; }
+    .right-arm { transform-origin: 112px 114px; animation: swingL 0.7s ease-in-out infinite; }
+    .walker { animation: bob 0.7s ease-in-out infinite; transform-origin: 90px 250px; }
+    @keyframes swingL { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes swingR { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(16deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .left-leg, .right-leg, .left-arm, .right-arm, .walker { animation: none; }
+    }
+  </style>
+</svg>

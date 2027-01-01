@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>AP Automation Platform - Portfolio Details</title>
+  <title>Essen & ACE Parking AP Automation Portals</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -16,8 +16,9 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
     rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -28,56 +29,40 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=lightfix1" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
+    } catch (error) {}
+  </script>
 
 
 </head>
 
 <body class="portfolio-details-page">
+  <svg class="svg-filters" aria-hidden="true">
+    <filter id="liquid-glass">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" result="noise"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10"></feDisplacementMap>
+    </filter>
+  </svg>
+  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+  <div class="liquid-grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
-  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <div class="header-container d-flex flex-column align-items-start">
-      <a href="index.html" class="site-logo" aria-label="N.V Home">
-        <span class="badge-logo"><img src="assets/img/profile.jpg" alt="N.V" class="img-fluid logo-img"></span>
-      </a>
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html#hero"><i class="bi bi-house navicon"></i>Home</a></li>
-          <li><a href="index.html#about"><i class="bi bi-person navicon"></i> About</a></li>
-
-          <li><a href="index.html#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-          <li><a href="index.html#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="social-links text-center">
-
-        <a href="mailto:naveen8657@gmail.com" class="gmail"><i class="bi bi-envelope"></i></a>
-        <a href="https://wa.me/919959559855?text=Hello%21%20I%27d%20like%20to%20discuss%20UI%2FUX%20design.%20This%20is%20a%20message%20from%20your%20portfolio%20site." target="_blank" rel="noopener" class="whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.facebook.com/vanganaveen" target="_blank" class="facebook"><i
-            class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/iam_naveenvanga/" target="_blank" class="instagram">
-          <i class="bi bi-instagram"></i></a>
-
-        <a href="https://www.linkedin.com/in/naveen-vanga-4bb7a7104/" target="_blank" class="linkedin"><i
-            class="bi bi-linkedin"></i></a>
-      </div>
-
-    </div>
-
-  </header>
+  <div id="site-sidebar-root"></div>
 
   <main class="main">
 
     <!-- Page Title -->
     <div class="page-title dark-background">
       <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">AP Automation Platform - Portfolio Details</h1>
+        <h1 class="mb-2 mb-lg-0">Essen &amp; ACE Parking AP Automation Portals</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="index.html">Home</a></li>
-            <li class="current">AP Automation Platform - Portfolio Details</li>
+            <li class="current">AP Automation Portals</li>
           </ol>
         </nav>
       </div>
@@ -135,77 +120,51 @@
             <div class="portfolio-info" data-aos="fade-left" data-aos-delay="200">
               <h3>Project Information</h3>
               <ul>
-                <li><strong>Role</strong>: UI/UX Designer & Frontend Developer</li>
-                <li><strong>Client's</strong>: ACE Parking (San Diego, CA, United States), Essen Health Care(Bronx, New
-                  York, United States)</li>
+                <li><strong>Role</strong>: Frontend development and application support</li>
+                <li><strong>Clients</strong>: Essen AP Automation Portal, ACE Parking AP Automation Portal</li>
+                <li><strong>Focus</strong>: UI enhancements, frontend support and issue resolution</li>
               </ul>
             </div>
           </div>
 
           <div class="col-lg-12">
-            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
-              <h2>Project Overview</h2>
-              <p>
-                Developed an automation solution to streamline the Accounts Payable (AP) invoice and Purchase Order (PO)
-                reconciliation process for Ace Parking and Essen Health Care, handling over 100,000 invoices annually.
-              </p>
-
-              <div class="features mt-4">
-                <h3>Category</h3>
-                <div class="row gy-3">
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
-                      <i class="bi bi-check-circle-fill"></i>
-                      <h4>Challenges :</h4>
-                      <ul>
-                        <li>Finance teams faced high-volume invoice processing with frequent mismatches and delays.</li>
-                        <li>Lack of real-time dashboards led to poor visibility and repeated submissions.</li>
-                        <li>Legacy web forms were not fully accessible.</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
-                      <i class="bi bi-menu-button navicon"></i>
-                      <h4>Contributions :</h4>
-                      <ul>
-                        <li>Designed & developed a fully accessible invoice upload and approval UI integrated with
-                          NetSuite and PeopleSoft ERP.</li>
-                        <li>Created dashboards for real-time tracking, document previews, and multi-step PO matching
-                          workflows.</li>
-                        <li>Reduced user entry errors by 50% and improved processing efficiency by up to 60% via form
-                          enhancements, validation states, and in-app notifications.</li>
-                        <li>Achieved WCAG 2.1 AA compliance across all modules using axe DevTools, Lighthouse, and
-                          screen reader testing (NVDA, VoiceOver).</li>
-                        <li>Conducted user research with AP teams to identify pain points in legacy workflows and
-                          translated findings into streamlined UX flows and feature prioritization.</li>
-                        <li>Designed and prototyped critical interactions (drag-and-drop uploads, approval modals, audit
-                          trails) using Figma, ensuring alignment with business rules and user goals.</li>
-                        <li>Built a modular React component system with TypeScript and Tailwind CSS to ensure code
-                          reusability, design consistency, and scalable UI development.</li>
-                        <li>Collaborated with DevOps and QA teams to implement role-based access, API error handling,
-                          and real-time sync states for high-volume invoice processing environments.</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="col-md-4">
-                    <div class="feature-item" data-aos="fade-up" data-aos-delay="600">
-                      <i class="bi bi-graph-up"></i>
-                      <h4>Impact:</h4>
-                      <ul>
-                        <li>Finance users enjoyed quicker invoice approvals, reduced mismatches, and enhanced visibility
-                          throughout the process.</li>
-                        <li>Introduced contextual tooltips, progress indicators, and micro-interactions to guide users
-                          through complex invoice steps, reducing abandonment rates.</li>
-                        <li>Integrated real-time status updates via WebSockets for high-volume invoice syncs, improving
-                          user confidence and reducing duplicate submissions.</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+            <div class="case-study">
+              <article class="case-panel">
+                <h2>Project overview</h2>
+                <p>I provided frontend development and application support for the Essen AP Automation Portal and the ACE Parking AP Automation Portal. The work covered automation portal interfaces, UI enhancements, usability improvements, and troubleshooting for automation workflows.</p>
+              </article>
+              <div class="case-grid">
+                <article>
+                  <h3>Role and scope</h3>
+                  <ul>
+                    <li>Frontend development and application support</li>
+                    <li>Essen AP Automation Portal</li>
+                    <li>ACE Parking AP Automation Portal</li>
+                  </ul>
+                </article>
+                <article>
+                  <h3>Responsibilities</h3>
+                  <ul>
+                    <li>Provided frontend support for Essen automation portal interfaces, UI enhancements, and issue resolution.</li>
+                    <li>Supported ACE Parking frontend interfaces, usability improvements, and troubleshooting.</li>
+                    <li>Helped keep automation workflows usable during application support.</li>
+                  </ul>
+                </article>
+                <article>
+                  <h3>Focus areas</h3>
+                  <ul>
+                    <li>Portal interfaces</li>
+                    <li>UI enhancements</li>
+                    <li>Usability improvements</li>
+                    <li>Issue resolution</li>
+                  </ul>
+                </article>
               </div>
+              <article class="case-panel">
+                <h2>Outcome</h2>
+                <p>Frontend support and interface improvements helped keep the Essen and ACE Parking AP portals usable and supported resolution of workflow issues.</p>
+                <a class="case-back" href="index.html#portfolio">Return to portfolio</a>
+              </article>
             </div>
           </div>
 
@@ -237,7 +196,13 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="assets/js/sidebar.js?v=sticky1"></script>
+  <script src="assets/js/theme.js?v=sticky1"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/liquid.js?v=lightfix1"></script>
 
 </body>
 

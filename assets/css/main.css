@@ -5247,3 +5247,89 @@ section,
   font-size: 22px;
   margin: 0 auto 6px;
 }
+
+.experience-card {
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-dates {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.experience-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.experience-company {
+  margin-bottom: 16px;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.experience-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.experience-card li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+}
+
+.experience-card li:last-child {
+  margin-bottom: 0;
+}
+
+.awards-wrap {
+  margin-top: 2.5rem;
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.awards-wrap h3 {
+  margin-bottom: 18px;
+}
+
+.awards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.5;
+}
+
+.awards-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+  .awards-list {
+    grid-template-columns: 1fr;
+  }
+}
