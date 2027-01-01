@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Open+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
@@ -29,7 +29,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=nv21" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv29" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
@@ -130,6 +130,7 @@
           </div>
 
           <div class="col-lg-12">
+            <section class="ppt-demo" data-ppt-deck="vector-docs" aria-label="Vector Docs 360 project demo slides"></section>
             <div class="case-study">
               <article class="case-panel">
                 <h2>Project overview</h2>
@@ -165,8 +166,153 @@
               <article class="case-panel">
                 <h2>Outcome</h2>
                 <p>The published case study records a 60% reduction in form creation and approval time, a threefold increase in adoption among non-technical users, and WCAG 2.1 AA compliance for the mobile experience.</p>
-                <a class="case-back" href="index.html#portfolio"><span data-icon="arrow-left" aria-hidden="true"></span> Back to portfolio</a>
               </article>
+              <section class="case-panel print-forms" id="print-forms">
+                <div class="print-forms-head">
+                  <h2>Print code · Online forms</h2>
+                  <p>Printable online form layouts and source for e-commerce checkout and insurance application businesses.</p>
+                </div>
+                <div class="print-sheet-grid">
+                  <article class="print-sheet">
+                    <header>
+                      <div>
+                        <h3>E-commerce checkout form</h3>
+                        <p class="print-meta">Online order · Shipping · Payment</p>
+                      </div>
+                      <p class="print-meta">Form EC-01</p>
+                    </header>
+                    <form class="print-fields" action="#" method="post" onsubmit="return false;">
+                      <div>
+                        <label for="ec-name">Customer name</label>
+                        <input id="ec-name" name="customer_name" type="text" autocomplete="name">
+                      </div>
+                      <div>
+                        <label for="ec-email">Email</label>
+                        <input id="ec-email" name="email" type="email" autocomplete="email">
+                      </div>
+                      <div class="full">
+                        <label for="ec-address">Shipping address</label>
+                        <input id="ec-address" name="shipping_address" type="text" autocomplete="street-address">
+                      </div>
+                      <div>
+                        <label for="ec-city">City</label>
+                        <input id="ec-city" name="city" type="text">
+                      </div>
+                      <div>
+                        <label for="ec-zip">Postal code</label>
+                        <input id="ec-zip" name="postal_code" type="text">
+                      </div>
+                      <div>
+                        <label for="ec-product">Product</label>
+                        <input id="ec-product" name="product" type="text">
+                      </div>
+                      <div>
+                        <label for="ec-qty">Quantity</label>
+                        <input id="ec-qty" name="quantity" type="number" min="1" value="1">
+                      </div>
+                      <div class="full">
+                        <label for="ec-pay">Payment method</label>
+                        <select id="ec-pay" name="payment_method">
+                          <option>Card</option>
+                          <option>UPI</option>
+                          <option>Net banking</option>
+                        </select>
+                      </div>
+                    </form>
+                  </article>
+                  <article class="print-sheet">
+                    <header>
+                      <div>
+                        <h3>Insurance application form</h3>
+                        <p class="print-meta">Quote · Cover · Beneficiary</p>
+                      </div>
+                      <p class="print-meta">Form IN-01</p>
+                    </header>
+                    <form class="print-fields" action="#" method="post" onsubmit="return false;">
+                      <div>
+                        <label for="in-name">Applicant name</label>
+                        <input id="in-name" name="applicant_name" type="text" autocomplete="name">
+                      </div>
+                      <div>
+                        <label for="in-email">Email</label>
+                        <input id="in-email" name="email" type="email" autocomplete="email">
+                      </div>
+                      <div>
+                        <label for="in-dob">Date of birth</label>
+                        <input id="in-dob" name="date_of_birth" type="date">
+                      </div>
+                      <div>
+                        <label for="in-phone">Phone</label>
+                        <input id="in-phone" name="phone" type="tel" autocomplete="tel">
+                      </div>
+                      <div>
+                        <label for="in-type">Cover type</label>
+                        <select id="in-type" name="cover_type">
+                          <option>Health</option>
+                          <option>Life</option>
+                          <option>Motor</option>
+                          <option>Travel</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="in-sum">Sum insured</label>
+                        <input id="in-sum" name="sum_insured" type="text">
+                      </div>
+                      <div class="full">
+                        <label for="in-nominee">Nominee</label>
+                        <input id="in-nominee" name="nominee" type="text">
+                      </div>
+                      <div class="full">
+                        <label for="in-notes">Medical or risk notes</label>
+                        <textarea id="in-notes" name="risk_notes" rows="3"></textarea>
+                      </div>
+                    </form>
+                  </article>
+                </div>
+                <pre class="print-code" aria-label="Printed HTML source for the e-commerce and insurance online forms"><code>&lt;!-- E-commerce checkout form --&gt;
+&lt;form class="online-form ecommerce-form" action="/checkout" method="post"&gt;
+  &lt;label for="customer_name"&gt;Customer name&lt;/label&gt;
+  &lt;input id="customer_name" name="customer_name" type="text" required&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;label for="shipping_address"&gt;Shipping address&lt;/label&gt;
+  &lt;input id="shipping_address" name="shipping_address" type="text" required&gt;
+  &lt;label for="product"&gt;Product&lt;/label&gt;
+  &lt;input id="product" name="product" type="text" required&gt;
+  &lt;label for="quantity"&gt;Quantity&lt;/label&gt;
+  &lt;input id="quantity" name="quantity" type="number" min="1" value="1" required&gt;
+  &lt;label for="payment_method"&gt;Payment method&lt;/label&gt;
+  &lt;select id="payment_method" name="payment_method" required&gt;
+    &lt;option value="card"&gt;Card&lt;/option&gt;
+    &lt;option value="upi"&gt;UPI&lt;/option&gt;
+    &lt;option value="netbanking"&gt;Net banking&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Place order&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Insurance application form --&gt;
+&lt;form class="online-form insurance-form" action="/insurance/apply" method="post"&gt;
+  &lt;label for="applicant_name"&gt;Applicant name&lt;/label&gt;
+  &lt;input id="applicant_name" name="applicant_name" type="text" required&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;label for="date_of_birth"&gt;Date of birth&lt;/label&gt;
+  &lt;input id="date_of_birth" name="date_of_birth" type="date" required&gt;
+  &lt;label for="cover_type"&gt;Cover type&lt;/label&gt;
+  &lt;select id="cover_type" name="cover_type" required&gt;
+    &lt;option value="health"&gt;Health&lt;/option&gt;
+    &lt;option value="life"&gt;Life&lt;/option&gt;
+    &lt;option value="motor"&gt;Motor&lt;/option&gt;
+    &lt;option value="travel"&gt;Travel&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;label for="sum_insured"&gt;Sum insured&lt;/label&gt;
+  &lt;input id="sum_insured" name="sum_insured" type="text" required&gt;
+  &lt;label for="nominee"&gt;Nominee&lt;/label&gt;
+  &lt;input id="nominee" name="nominee" type="text" required&gt;
+  &lt;button type="submit"&gt;Submit application&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <a class="case-back" href="index.html#portfolio"><span data-icon="arrow-left" aria-hidden="true"></span> Back to portfolio</a>
+              </section>
             </div>
           </div>
 
@@ -204,6 +350,7 @@
   <script src="assets/js/sidebar.js?v=nv9"></script>
   <script src="assets/js/theme.js?v=nv9"></script>
   <script src="assets/js/main.js?v=nv3"></script>
+  <script src="assets/js/ppt-deck.js?v=nv2"></script>
   <script src="assets/js/liquid.js?v=nv3"></script>
 
 </body>

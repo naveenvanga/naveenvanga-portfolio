@@ -1,7 +1,7 @@
 :root {
-  --default-font: "Outfit", system-ui, sans-serif;
-  --heading-font: "Syne", sans-serif;
-  --nav-font: "Outfit", sans-serif;
+  --default-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Poppins", sans-serif;
+  --heading-font: "Poppins", -apple-system, BlinkMacSystemFont, "Open Sans", sans-serif;
+  --nav-font: "Open Sans", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
   --code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sketch-font: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
   --royal-blue: #1d4ed8;
@@ -117,7 +117,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .cursor-nv {
-  font-family: "Syne", sans-serif;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -158,7 +158,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .cursor-code-mark {
   display: none;
-  font-family: "Outfit", monospace;
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -795,16 +795,17 @@ section,
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.cmd-bar span {
+.cmd-bar > span {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: #64748b;
+  flex: 0 0 10px;
 }
 
-.cmd-bar span:nth-child(1) { background: #f87171; }
-.cmd-bar span:nth-child(2) { background: #fbbf24; }
-.cmd-bar span:nth-child(3) { background: #34d399; }
+.cmd-bar > span:nth-child(1) { background: #f87171; }
+.cmd-bar > span:nth-child(2) { background: #fbbf24; }
+.cmd-bar > span:nth-child(3) { background: #34d399; }
 
 .cmd-bar strong {
   margin-left: 8px;
@@ -813,13 +814,70 @@ section,
   font-weight: 600;
 }
 
+.cmd-sound {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(186, 230, 253, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8f4ff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.cmd-sound-label {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.cmd-sound-icon,
+.cmd-sound-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
 .cmd-body {
   margin: 0;
-  padding: 16px 18px 18px;
+  height: calc(1.7em * 3 + 28px);
+  min-height: 0;
+  padding: 14px 18px;
   color: #dbeafe;
   font-family: var(--code-font);
   font-size: 13px;
   line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.55) rgba(255, 255, 255, 0.06);
+}
+
+.cmd-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cmd-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cmd-body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.55);
+}
+
+.cmd-body code {
+  display: block;
   white-space: pre-wrap;
 }
 
@@ -1199,6 +1257,29 @@ section,
 .header .navmenu a {
   display: flex;
   align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+}
+
+:root .header .navmenu a .navicon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex: 0 0 22px;
+}
+
+:root .header .navmenu a .navicon svg {
+  width: 18px;
+  height: 18px;
+}
+
+:root .header .navmenu a .navlabel {
+  display: block;
+  line-height: 1;
+  font-size: 15px;
 }
 
 :root .header .social-links {
@@ -1597,7 +1678,7 @@ section,
 
 .sidebar-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
@@ -1613,17 +1694,26 @@ section,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--heading-color);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+    rgba(4, 21, 38, 0.72);
+  color: #f8fbff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(2, 12, 24, 0.28);
   font: inherit;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 4px rgba(14, 165, 233, 0.16);
 }
 
 .theme-toggle-label {
@@ -1640,8 +1730,10 @@ section,
     top: 15px;
     right: 67px;
     z-index: 9999;
-    background: rgba(4, 21, 38, 0.88);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+      rgba(4, 21, 38, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.28);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
@@ -1652,9 +1744,10 @@ section,
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  border-radius: 10px;
+  background: var(--gradient-ocean);
   color: #fff;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
 }
 
 .theme-liquid {
@@ -1755,7 +1848,7 @@ section,
 
 .portfolio .filter-ktech-internal .project-media img,
 .portfolio .filter-ktech-internal .project-card img {
-  object-fit: contain;
+  object-fit: cover;
   background: #041526;
 }
 
@@ -1816,6 +1909,7 @@ section,
 
 .portfolio .project-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-top: auto;
@@ -2075,15 +2169,24 @@ html.light-theme .contact .contact-form .form-select {
 }
 
 html.light-theme .theme-toggle {
-  background: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(232, 244, 255, 0.88));
   color: #0b1f33;
+  border-color: rgba(29, 78, 216, 0.22);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(14, 58, 102, 0.12);
 }
 
 @media (max-width: 1199px) {
   html.light-theme .theme-toggle {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     box-shadow: 0 10px 28px rgba(14, 58, 102, 0.16);
   }
+}
+
+html.light-theme .cmd-sound {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b1f33;
+  border-color: rgba(14, 58, 102, 0.16);
 }
 
 :root.light-theme .header .social-links a {
@@ -2144,6 +2247,18 @@ html.light-theme .cmd-bar {
 html.light-theme .cmd-bar strong,
 html.light-theme .cmd-body {
   color: #16324a;
+}
+
+html.light-theme .cmd-body {
+  scrollbar-color: rgba(29, 78, 216, 0.45) rgba(14, 58, 102, 0.08);
+}
+
+html.light-theme .cmd-body::-webkit-scrollbar-track {
+  background: rgba(14, 58, 102, 0.08);
+}
+
+html.light-theme .cmd-body::-webkit-scrollbar-thumb {
+  background: rgba(29, 78, 216, 0.45);
 }
 
 html.light-theme .cmd-prompt {
@@ -2398,6 +2513,22 @@ html.light-theme .awards-list li {
   margin-bottom: 18px;
 }
 
+:root #about .details-grid .detail-row:last-child .detail-item {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  :root #about .details-grid .detail-row:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  :root #about .details-grid .detail-row:first-child .detail-value {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+}
+
 .contact .location-line {
   white-space: nowrap;
 }
@@ -2418,11 +2549,620 @@ html.light-theme .awards-list li {
   padding: 16px;
 }
 
+:root #contact .contact-form .row.gy-4 > .col-md-6 {
+  flex: 1 1 calc((100% - 20px) / 2);
+  max-width: calc((100% - 20px) / 2);
+  width: calc((100% - 20px) / 2);
+  padding: 0;
+}
+
+:root #contact .contact-form .row.gy-4 > .col-12 {
+  flex: 1 1 100%;
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+}
+
 @media (min-width: 768px) {
   :root #contact .info-item.col-md-4 {
     flex: 1 1 calc((100% - 40px) / 3);
     max-width: calc((100% - 40px) / 3);
     width: calc((100% - 40px) / 3);
+  }
+}
+
+:root,
+html,
+body {
+  --bs-body-font-family: var(--default-font);
+  --bs-font-sans-serif: var(--default-font);
+  font-family: var(--default-font);
+}
+
+:root .portfolio-details section.ppt-demo,
+:root section.ppt-demo,
+.ppt-demo {
+  padding: 24px;
+  overflow: visible;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--glass-border);
+}
+
+.ppt-demo-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 0 0 20px;
+}
+
+.ppt-demo-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+:root .portfolio-details .portfolio-description .ppt-kicker,
+.ppt-kicker {
+  margin: 0;
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.portfolio-details .portfolio-description .ppt-demo-head h2,
+.ppt-demo-head h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.portfolio-details .portfolio-description .ppt-demo-head p:not(.ppt-kicker),
+.portfolio-details .portfolio-description .ppt-client,
+.ppt-demo-head p:not(.ppt-kicker),
+.ppt-client {
+  margin: 0;
+  color: rgba(232, 244, 255, 0.78);
+  line-height: 1.45;
+}
+
+.ppt-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.ppt-controls button,
+.ppt-thumb {
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.ppt-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+  outline: none;
+}
+
+.ppt-slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 22px 24px 18px;
+  color: #f8fbff;
+}
+
+.ppt-slide.is-active {
+  display: flex;
+  flex-direction: column;
+}
+
+.ppt-slide-top,
+.ppt-slide-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ppt-slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ppt-slide-body h3 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+  color: inherit;
+}
+
+.ppt-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ppt-sub,
+.ppt-points,
+.ppt-chip-row {
+  margin: 0;
+}
+
+.ppt-points,
+.ppt-chip-row {
+  padding: 0;
+  list-style: none;
+}
+
+.ppt-points li,
+.ppt-chip-row li {
+  margin-bottom: 6px;
+}
+
+.ppt-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ppt-chip-row li {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ppt-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ppt-thumb.is-active {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ppt-ui {
+  min-height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ppt-ui-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+}
+
+.ppt-ui-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ppt-ui-body,
+.ppt-ktech-grid,
+.ppt-metrics,
+.ppt-table {
+  display: grid;
+  gap: 8px;
+}
+
+.ppt-ui-body {
+  grid-template-columns: 110px 1fr;
+  padding: 12px;
+}
+
+.ppt-metrics,
+.ppt-ktech-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ppt-metrics em,
+.ppt-ktech-grid article,
+.ppt-table,
+.ppt-ui-body aside,
+.ppt-form-canvas,
+.ppt-login-card,
+.ppt-chat,
+.ppt-phone {
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.ppt-table {
+  grid-template-columns: 1.4fr 1fr 0.8fr;
+}
+
+.ppt-ui-campus,
+.ppt-ui-advisor,
+.ppt-ui-oaap {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+}
+
+.ppt-phone,
+.ppt-chat,
+.ppt-login-card {
+  width: min(280px, 100%);
+}
+
+.ppt-orb,
+.ppt-ring,
+.ppt-star {
+  width: 54px;
+  height: 54px;
+  margin: 10px auto;
+  border-radius: 50%;
+}
+
+.ppt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ppt-chips b {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ppt-form-canvas {
+  display: grid;
+  gap: 6px;
+  margin: 10px;
+}
+
+.ppt-form-canvas div,
+.ppt-login-card div {
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ppt-form-canvas .tall {
+  height: 48px;
+}
+
+.ppt-form-canvas button,
+.ppt-login-card button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 32px;
+}
+
+.ppt-chat header,
+.ppt-ktech-head,
+.ppt-ace {
+  font-weight: 700;
+}
+
+.ppt-chat p {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.ppt-ktech-head,
+.ppt-ace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.ppt-ktech-head b,
+.ppt-ace b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e11d2e;
+  color: #fff;
+}
+
+.ppt-theme-digiscript .ppt-slide { background: linear-gradient(135deg, #0f3d3a, #1aa39a 58%, #e8fffb); color: #06332f; }
+.ppt-theme-digiscript .ppt-ui { background: #f4fffd; color: #0b3b37; }
+.ppt-theme-campus .ppt-slide { background: linear-gradient(135deg, #dbeafe, #eff6ff 50%, #93c5fd); color: #0f2744; }
+.ppt-theme-campus .ppt-phone { background: #fff; color: #123056; }
+.ppt-theme-campus .ppt-orb { background: radial-gradient(circle, #fff, #7dd3fc, #2563eb); }
+.ppt-theme-advisor .ppt-slide { background: linear-gradient(135deg, #2a0b14, #5c1020 55%, #1a070c); color: #fff7f8; }
+.ppt-theme-advisor .ppt-chat { background: #3b101a; }
+.ppt-theme-advisor .bot { background: rgba(255,255,255,0.08); }
+.ppt-theme-advisor .user { background: #8a1f38; }
+.ppt-theme-vector .ppt-slide { background: linear-gradient(135deg, #07111f, #123056 50%, #1d4ed8); color: #f8fbff; }
+.ppt-theme-vector .ppt-ui { background: rgba(8, 20, 40, 0.72); }
+.ppt-theme-oaap .ppt-slide { background: linear-gradient(135deg, #e8f3ea, #f7fbf8 48%, #cfe0f5); color: #12324d; }
+.ppt-theme-oaap .ppt-login-card { background: #fff; color: #12324d; box-shadow: 0 16px 40px rgba(18, 50, 77, 0.12); }
+.ppt-theme-oaap .ppt-star { background: conic-gradient(#0b3a6e, #f4c430, #1f7a4d, #0b3a6e); }
+.ppt-theme-oaap .ppt-login-card button { background: #0b3a6e; color: #fff; }
+.ppt-theme-ktech .ppt-slide { background: linear-gradient(135deg, #07111f, #102844 52%, #1d4ed8); color: #f8fbff; }
+.ppt-theme-ktech .ppt-ui { background: #0d2c4c; }
+.ppt-theme-ap .ppt-slide { background: linear-gradient(135deg, #071428, #0b2a4a 50%, #1e4ed8); color: #f4f8ff; }
+.ppt-theme-ap .ppt-ui { background: rgba(7, 20, 40, 0.55); }
+
+.print-forms {
+  display: grid;
+  gap: 18px;
+}
+
+.print-forms-head h2,
+.print-forms-head p {
+  margin-bottom: 8px;
+}
+
+.print-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.print-sheet {
+  background: #f7f3ea;
+  color: #1c1917;
+  border-radius: 8px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 18px 40px rgba(2, 12, 24, 0.22);
+  font-family: "Times New Roman", Times, serif;
+}
+
+.print-sheet header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #1c1917;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.print-sheet h3,
+.print-sheet p,
+.print-sheet label {
+  color: #1c1917;
+}
+
+.print-sheet h3 {
+  margin: 0 0 4px;
+  font-family: "Poppins", sans-serif;
+}
+
+.print-sheet .print-meta {
+  margin: 0;
+  font-size: 12px;
+}
+
+.print-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.print-fields .full {
+  grid-column: 1 / -1;
+}
+
+.print-fields label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.print-fields input,
+.print-fields select,
+.print-fields textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #44403c;
+  background: transparent;
+  color: #1c1917;
+  min-height: 28px;
+}
+
+.print-code {
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #041526;
+  color: #dbeafe;
+  overflow: auto;
+  font-family: var(--code-font);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html.light-theme .ppt-demo,
+html.light-theme .print-forms {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.ppt-theme-digiscript .ppt-slide,
+.ppt-theme-digiscript .ppt-slide h3,
+.ppt-theme-digiscript .ppt-slide p,
+.ppt-theme-digiscript .ppt-slide span,
+.ppt-theme-digiscript .ppt-slide li,
+.ppt-theme-digiscript .ppt-slide strong,
+.ppt-theme-campus .ppt-slide,
+.ppt-theme-campus .ppt-slide h3,
+.ppt-theme-campus .ppt-slide p,
+.ppt-theme-campus .ppt-slide span,
+.ppt-theme-campus .ppt-slide li,
+.ppt-theme-oaap .ppt-slide,
+.ppt-theme-oaap .ppt-slide h3,
+.ppt-theme-oaap .ppt-slide p,
+.ppt-theme-oaap .ppt-slide span,
+.ppt-theme-oaap .ppt-slide li {
+  color: inherit;
+}
+
+.ppt-theme-digiscript .ppt-slide,
+.ppt-theme-digiscript .ppt-slide h3,
+.ppt-theme-campus .ppt-slide,
+.ppt-theme-campus .ppt-slide h3,
+.ppt-theme-oaap .ppt-slide,
+.ppt-theme-oaap .ppt-slide h3,
+html.light-theme .ppt-theme-digiscript .ppt-slide,
+html.light-theme .ppt-theme-digiscript .ppt-slide h3,
+html.light-theme .ppt-theme-digiscript .ppt-slide p,
+html.light-theme .ppt-theme-digiscript .ppt-slide span,
+html.light-theme .ppt-theme-digiscript .ppt-slide li,
+html.light-theme .ppt-theme-campus .ppt-slide,
+html.light-theme .ppt-theme-campus .ppt-slide h3,
+html.light-theme .ppt-theme-campus .ppt-slide p,
+html.light-theme .ppt-theme-campus .ppt-slide span,
+html.light-theme .ppt-theme-campus .ppt-slide li,
+html.light-theme .ppt-theme-oaap .ppt-slide,
+html.light-theme .ppt-theme-oaap .ppt-slide h3,
+html.light-theme .ppt-theme-oaap .ppt-slide p,
+html.light-theme .ppt-theme-oaap .ppt-slide span,
+html.light-theme .ppt-theme-oaap .ppt-slide li {
+  color: #0f2744 !important;
+}
+
+.ppt-theme-digiscript .ppt-slide,
+.ppt-theme-digiscript .ppt-slide h3,
+html.light-theme .ppt-theme-digiscript .ppt-slide,
+html.light-theme .ppt-theme-digiscript .ppt-slide h3,
+html.light-theme .ppt-theme-digiscript .ppt-slide p,
+html.light-theme .ppt-theme-digiscript .ppt-slide span,
+html.light-theme .ppt-theme-digiscript .ppt-slide li {
+  color: #06332f !important;
+}
+
+.ppt-theme-advisor .ppt-slide,
+.ppt-theme-advisor .ppt-slide h3,
+.ppt-theme-advisor .ppt-slide p,
+.ppt-theme-advisor .ppt-slide span,
+.ppt-theme-advisor .ppt-slide li,
+.ppt-theme-vector .ppt-slide,
+.ppt-theme-vector .ppt-slide h3,
+.ppt-theme-vector .ppt-slide p,
+.ppt-theme-vector .ppt-slide span,
+.ppt-theme-vector .ppt-slide li,
+.ppt-theme-ktech .ppt-slide,
+.ppt-theme-ktech .ppt-slide h3,
+.ppt-theme-ktech .ppt-slide p,
+.ppt-theme-ktech .ppt-slide span,
+.ppt-theme-ktech .ppt-slide li,
+.ppt-theme-ap .ppt-slide,
+.ppt-theme-ap .ppt-slide h3,
+.ppt-theme-ap .ppt-slide p,
+.ppt-theme-ap .ppt-slide span,
+.ppt-theme-ap .ppt-slide li,
+html.light-theme .ppt-theme-advisor .ppt-slide,
+html.light-theme .ppt-theme-advisor .ppt-slide h3,
+html.light-theme .ppt-theme-advisor .ppt-slide p,
+html.light-theme .ppt-theme-advisor .ppt-slide span,
+html.light-theme .ppt-theme-advisor .ppt-slide li,
+html.light-theme .ppt-theme-vector .ppt-slide,
+html.light-theme .ppt-theme-vector .ppt-slide h3,
+html.light-theme .ppt-theme-vector .ppt-slide p,
+html.light-theme .ppt-theme-vector .ppt-slide span,
+html.light-theme .ppt-theme-vector .ppt-slide li,
+html.light-theme .ppt-theme-ktech .ppt-slide,
+html.light-theme .ppt-theme-ktech .ppt-slide h3,
+html.light-theme .ppt-theme-ktech .ppt-slide p,
+html.light-theme .ppt-theme-ktech .ppt-slide span,
+html.light-theme .ppt-theme-ktech .ppt-slide li,
+html.light-theme .ppt-theme-ap .ppt-slide,
+html.light-theme .ppt-theme-ap .ppt-slide h3,
+html.light-theme .ppt-theme-ap .ppt-slide p,
+html.light-theme .ppt-theme-ap .ppt-slide span,
+html.light-theme .ppt-theme-ap .ppt-slide li {
+  color: #f8fbff !important;
+}
+
+html.light-theme .print-sheet,
+html.light-theme .print-sheet h3,
+html.light-theme .print-sheet p,
+html.light-theme .print-sheet label {
+  color: #1c1917 !important;
+}
+
+html.light-theme .portfolio-details .portfolio-description .ppt-demo-head p:not(.ppt-kicker),
+html.light-theme .portfolio-details .portfolio-description .ppt-client,
+html.light-theme .ppt-demo-head p:not(.ppt-kicker),
+html.light-theme .print-forms-head p {
+  color: #16324a;
+}
+
+:root.light-theme .portfolio-details .portfolio-description .ppt-kicker,
+html.light-theme .ppt-kicker {
+  color: var(--royal-blue);
+}
+
+html.light-theme .ppt-controls button,
+html.light-theme .ppt-thumb {
+  color: #0b1f33;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 991px) {
+  :root .portfolio-details section.ppt-demo,
+  :root section.ppt-demo,
+  .ppt-demo {
+    padding: 18px;
+  }
+
+  .ppt-demo-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 14px;
+  }
+
+  .print-sheet-grid,
+  .print-fields {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .ppt-stage {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media print {
+  .header,
+  .ppt-demo,
+  .case-study,
+  .portfolio-details-slider,
+  .portfolio-info,
+  #scroll-top,
+  #preloader,
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+
+  .print-forms,
+  .print-sheet {
+    box-shadow: none;
+    background: #fff;
   }
 }
 

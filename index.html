@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Open+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
@@ -29,7 +29,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=nv21" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv30" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
@@ -118,22 +118,41 @@
                   <span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Python Flask</span><span>UI/UX</span><span>WCAG 2.1</span><span>Vulnerability</span><span>REST APIs</span><span>Figma</span>
                 </div>
               </div>
-              <div class="cmd-panel" aria-label="Command line profile output">
+              <div class="cmd-panel" id="cmd-panel" aria-label="Command line profile output">
                 <div class="cmd-bar">
                   <span></span><span></span><span></span>
                   <strong>Command Prompt</strong>
+                  <button class="cmd-sound" type="button" aria-pressed="false" aria-label="Enable command sound">
+                    <span class="cmd-sound-icon" data-icon="volume-x" aria-hidden="true"></span>
+                    <span class="cmd-sound-label">Sound off</span>
+                  </button>
                 </div>
-                <pre class="cmd-body"><code><span class="cmd-prompt">C:\naveen&gt;</span> whoami
-naveen.vanga
+                <pre class="cmd-body" aria-live="polite" data-lenis-prevent><code></code></pre>
+                <noscript>
+                  <pre class="cmd-body" data-lenis-prevent><code><span class="cmd-prompt">C:\naveen&gt;</span> name
+Naveen Vanga
 
 <span class="cmd-prompt">C:\naveen&gt;</span> role
 Senior Frontend Developer · UI/UX Specialist
 
-<span class="cmd-prompt">C:\naveen&gt;</span> stack
-React.js, JavaScript, Node.js, Python Flask, REST APIs, WCAG 2.1, Vulnerability
+<span class="cmd-prompt">C:\naveen&gt;</span> experience
+8+ years of enterprise delivery
+
+<span class="cmd-prompt">C:\naveen&gt;</span> about
+Senior Frontend Developer and UI/UX specialist with more than eight years of experience.
 
 <span class="cmd-prompt">C:\naveen&gt;</span> status
-Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"></span></code></pre>
+Available for work · Hyderabad, India
+
+<span class="cmd-prompt">C:\naveen&gt;</span> stacks
+React.js, JavaScript, Node.js, Python Flask, REST APIs, WCAG 2.1, Vulnerability
+
+<span class="cmd-prompt">C:\naveen&gt;</span> feedback
+Client Appreciation for SBCTC and DigiScript
+
+<span class="cmd-prompt">C:\naveen&gt;</span> contact
+naveen8657@gmail.com · 9959559855 · Hyderabad, India</code></pre>
+                </noscript>
               </div>
             </div>
 
@@ -205,6 +224,22 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
               <div class="details-grid">
                 <div class="detail-row">
                   <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true" data-icon="user"></span>
+                    <div>
+                      <span class="detail-label">Name</span>
+                      <span class="detail-value">Naveen Vanga</span>
+                    </div>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true" data-icon="mail"></span>
+                    <div>
+                      <span class="detail-label">Email</span>
+                      <span class="detail-value">naveen8657@gmail.com</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-item">
                     <span class="detail-icon" aria-hidden="true" data-icon="layers"></span>
                     <div>
                       <span class="detail-label">Specialisation</span>
@@ -236,13 +271,6 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                   </div>
                 </div>
                 <div class="detail-row">
-                  <div class="detail-item">
-                    <span class="detail-icon" aria-hidden="true" data-icon="mail"></span>
-                    <div>
-                      <span class="detail-label">Email</span>
-                      <span class="detail-value">naveen8657@gmail.com</span>
-                    </div>
-                  </div>
                   <div class="detail-item">
                     <span class="detail-icon" aria-hidden="true" data-icon="phone"></span>
                     <div>
@@ -721,6 +749,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-digiscript.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-digiscript.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
                         <a href="assets/img/portfolio/digiscript-small.jpg" class="glightbox project-preview" title="DigiScript preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -745,6 +774,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-campus-ai.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-campus-ai.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
                         <a href="assets/img/portfolio/campus-ai.jpg" class="glightbox project-preview" title="CampusIQ AI preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -771,6 +801,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-advisor-ai.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-advisor-ai.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
                         <a href="assets/img/portfolio/advisor-ai.jpg" class="glightbox project-preview" title="Advisor AI preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -796,6 +827,8 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-vector-docs-360.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-vector-docs-360.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
+                        <a href="portfolio-details-vector-docs-360.html#print-forms" class="project-preview"><span data-icon="clipboard-check"></span> Print forms</a>
                         <a href="assets/img/portfolio/vector-docs-360.jpg" class="glightbox project-preview" title="Vector Docs 360 preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -822,6 +855,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-oaap.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-oaap.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
                         <a href="assets/img/portfolio/oaap-sbctc.jpg" class="glightbox project-preview" title="OAAP preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -831,7 +865,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                 <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ktech-internal">
                   <article class="portfolio-wrap project-card">
                     <a class="project-media" href="portfolio-details-ktech-internal.html">
-                      <img src="assets/img/portfolio/ktech-internal.svg?v=2" alt="KTech Products internal projects" loading="lazy">
+                      <img src="assets/img/portfolio/ktech-internal.svg?v=3" alt="KTech Products internal projects" loading="lazy">
                     </a>
                     <div class="project-body">
                       <div class="project-kicker">
@@ -847,7 +881,8 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-ktech-internal.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
-                        <a href="assets/img/portfolio/ktech-internal.svg?v=2" class="glightbox project-preview" title="KTech internal projects preview"><span data-icon="eye"></span> Preview</a>
+                        <a href="portfolio-details-ktech-internal.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
+                        <a href="assets/img/portfolio/ktech-internal.svg?v=3" class="glightbox project-preview" title="KTech internal projects preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -872,6 +907,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                       </ul>
                       <div class="project-actions">
                         <a href="portfolio-details-ap-automation.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="portfolio-details-ap-automation.html#ppt-demo" class="project-preview"><span data-icon="images"></span> Demo PPT</a>
                         <a href="assets/img/portfolio/ap-automation.jpg" class="glightbox project-preview" title="AP Automation preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
@@ -959,11 +995,11 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
                     </div>
                   </div>
 
-                  <div class="col-md-6">
+                  <div class="col-md-6 contact-name-field">
                     <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
                   </div>
 
-                  <div class="col-md-6 ">
+                  <div class="col-md-6 contact-email-field">
                     <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
                   </div>
 
@@ -1032,6 +1068,7 @@ Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"
   <script src="assets/js/theme.js?v=nv9"></script>
   <script src="assets/js/main.js?v=nv3"></script>
   <script src="assets/js/contact-form.js"></script>
+  <script src="assets/js/cmd-terminal.js?v=nv4"></script>
   <script src="assets/js/liquid.js?v=nv5"></script>
 
 </body>

@@ -23,7 +23,7 @@
     const active = (!isHome && isPortfolio && link.key === "portfolio") ||
       (isHome && ((link.key === "hero" && (!window.location.hash || window.location.hash === "#hero")) ||
         window.location.hash === "#" + link.key));
-    return `<li><a href="${link.href}" class="${active ? "active" : ""}"><span class="navicon">${svg(link.icon)}</span> ${link.label}</a></li>`;
+    return `<li><a href="${link.href}" class="${active ? "active" : ""}"><span class="navicon">${svg(link.icon)}</span><span class="navlabel">${link.label}</span></a></li>`;
   }).join("");
 
   mount.outerHTML = `
