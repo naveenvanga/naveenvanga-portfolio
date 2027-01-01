@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Vanga Naveen Portfolio | Senior Frontend Developer</title>
-  <meta name="description" content="Senior Frontend Developer and UI/UX specialist with more than eight years of experience in React.js, JavaScript, Node.js, Python Flask, and accessible enterprise web applications.">
-  <meta name="keywords" content="Senior Frontend Developer, React.js, JavaScript, Node.js, Python Flask, UI/UX, WCAG, Hyderabad">
+  <meta name="description" content="Senior Frontend Developer and UI/UX specialist with more than eight years of experience in React.js, JavaScript, Node.js, Python Flask, WCAG 2.1 accessibility, and vulnerability review.">
+  <meta name="keywords" content="Senior Frontend Developer, React.js, JavaScript, Node.js, Python Flask, UI/UX, WCAG, Vulnerability, Hyderabad">
 
   <!-- Favicons -->
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
@@ -29,7 +29,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=chip1" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv21" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
@@ -49,7 +49,7 @@
   <canvas id="liquid-canvas" aria-hidden="true"></canvas>
   <div class="liquid-grain" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-nv">NV</span></div>
 
   <div id="site-sidebar-root"></div>
 
@@ -73,20 +73,34 @@
                 <div class="hero-text">
                   <div class="about-content">
                     <div class="section-header">
-                      <div class="hero_title-tag">
-                        <div class="text-size-small">Available for work</div>
+                      <div class="hero_title-tag work-mock" role="status">
+                        <span class="mock-handle" aria-hidden="true"></span>
+                        <span class="mock-handle" aria-hidden="true"></span>
+                        <span class="mock-handle" aria-hidden="true"></span>
+                        <span class="mock-handle" aria-hidden="true"></span>
+                        <span class="work-pulse" aria-hidden="true"></span>
+                        <div class="work-mock-copy">
+                          <div class="text-size-small">Available for work</div>
+                          <span class="work-mock-meta">Frontend · UI/UX · Hyderabad</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <h1>I'M Naveen Vanga</h1>
+                  <h1 class="sketch-title" aria-label="Naveen Vanga">
+                    <span class="sketch-name">Naveen Vanga</span>
+                    <svg class="sketch-stroke" viewBox="0 0 340 22" aria-hidden="true" focusable="false">
+                      <path d="M8 14c42-10 78 8 124-2 38-8 72 8 112-1 28-6 56 4 88-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M18 18c50-6 96 4 148-1 46-4 86 5 146-2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+                    </svg>
+                  </h1>
                   <p class="hero-role"><span class="typed-role">Senior Frontend Developer</span></p>
                   <p class="description">Senior Frontend Developer and UI/UX specialist with more than eight years of
                     experience architecting enterprise web applications. I design and engineer responsive React.js
                     interfaces, integrate REST APIs and Python Flask services, and deliver accessible, high-performance
-                    products from initial wireframes through production release.</p>
+                    products from initial wireframes through production release, including WCAG 2.1 accessibility and vulnerability review.</p>
                   <div class="hero-actions">
-                    <a href="#about" class="btn btn-outline">Discover More</a>
-                    <a href="assets/Naveen-Resume.pdf" target="_blank" class="btn btn-primary">Download Résumé</a>
+                    <a href="#about" class="btn btn-outline"><span data-icon="arrow-right"></span> Discover More</a>
+                    <a href="assets/Naveen-Resume.pdf" target="_blank" class="btn btn-primary"><span data-icon="download"></span> Download Résumé</a>
                   </div>
                 </div>
                 <div class="hero-visual">
@@ -100,9 +114,26 @@
               </div>
               <div class="skill-marquee" aria-hidden="true">
                 <div class="marquee-track">
-                  <span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Python Flask</span><span>UI/UX</span><span>WCAG 2.1</span><span>REST APIs</span><span>Figma</span>
-                  <span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Python Flask</span><span>UI/UX</span><span>WCAG 2.1</span><span>REST APIs</span><span>Figma</span>
+                  <span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Python Flask</span><span>UI/UX</span><span>WCAG 2.1</span><span>Vulnerability</span><span>REST APIs</span><span>Figma</span>
+                  <span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Python Flask</span><span>UI/UX</span><span>WCAG 2.1</span><span>Vulnerability</span><span>REST APIs</span><span>Figma</span>
                 </div>
+              </div>
+              <div class="cmd-panel" aria-label="Command line profile output">
+                <div class="cmd-bar">
+                  <span></span><span></span><span></span>
+                  <strong>Command Prompt</strong>
+                </div>
+                <pre class="cmd-body"><code><span class="cmd-prompt">C:\naveen&gt;</span> whoami
+naveen.vanga
+
+<span class="cmd-prompt">C:\naveen&gt;</span> role
+Senior Frontend Developer · UI/UX Specialist
+
+<span class="cmd-prompt">C:\naveen&gt;</span> stack
+React.js, JavaScript, Node.js, Python Flask, REST APIs, WCAG 2.1, Vulnerability
+
+<span class="cmd-prompt">C:\naveen&gt;</span> status
+Available for work · Hyderabad, India<span class="cmd-caret" aria-hidden="true"></span></code></pre>
               </div>
             </div>
 
@@ -137,14 +168,23 @@
                 <h2>Senior Frontend Developer & UI/UX Specialist</h2>
               </div>
 
-              <div class="description">
-                <p>A senior frontend developer and UI/UX specialist with more than eight years of
-                  information-technology experience across enterprise web applications, responsive design, and user
-                  experience. Proficient in React.js, JavaScript (ES6+), state management, Node.js, REST APIs, and
-                  Python Flask API integration, including collaboration with Python backend teams. Accomplished in
-                  accessibility (WCAG 2.1), performance optimisation, leadership, mentoring, and Agile delivery. Based
-                  in Hyderabad, India.
-                </p>
+              <div class="description profile-copy">
+                <p>I am a senior frontend developer and UI/UX specialist with more than eight years of
+                  information-technology experience delivering enterprise web applications. My work covers
+                  responsive interface architecture, interaction design, and production React.js engineering for
+                  accessible, high-performance products, with WCAG 2.1 accessibility and vulnerability review
+                  treated as current delivery requirements.</p>
+                <p>At Kastech and KTech Products, I designed and engineered user-centred interfaces, led delivery
+                  for platforms such as DigiScript, Advisor AI Chatbot, CampusIQ AI, and the OAAP admissions
+                  portal, and collaborated with backend teams on REST API integration and Python Flask services.
+                  At KTech Products I also delivered internal projects covering the company website, HR and
+                  administrative management modules, and onboarding. I mentored junior developers in frontend
+                  fundamentals, debugging, and engineering practice.</p>
+                <p>My delivery focus includes WCAG 2.1 accessibility, vulnerability identification and remediation,
+                  performance optimisation, cross-browser and responsive behaviour, and Agile collaboration with
+                  product, design, and engineering stakeholders. Vulnerability review is now a core part of shipping
+                  secure, accessible interfaces. I am based in Hyderabad, India, and available for frontend and
+                  UI/UX work.</p>
               </div>
 
               <div class="stats-grid">
@@ -165,39 +205,57 @@
               <div class="details-grid">
                 <div class="detail-row">
                   <div class="detail-item">
-                    <span class="detail-label">Specialisation</span>
-                    <span class="detail-value">Senior Frontend · UI/UX · Python Flask</span>
+                    <span class="detail-icon" aria-hidden="true" data-icon="layers"></span>
+                    <div>
+                      <span class="detail-label">Specialisation</span>
+                      <span class="detail-value">Senior Frontend · UI/UX · Python Flask</span>
+                    </div>
                   </div>
                   <div class="detail-item">
-                    <span class="detail-label">Experience Level</span>
-                    <span class="detail-value">Enterprise delivery · UI/UX</span>
-                  </div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-item">
-                    <span class="detail-label">Education</span>
-                    <span class="detail-value">B.Tech, Electronics and Communication Engineering</span>
-                  </div>
-                  <div class="detail-item">
-                    <span class="detail-label">Location</span>
-                    <span class="detail-value">Hyderabad, India</span>
+                    <span class="detail-icon" aria-hidden="true" data-icon="briefcase"></span>
+                    <div>
+                      <span class="detail-label">Experience Level</span>
+                      <span class="detail-value">Enterprise delivery · UI/UX</span>
+                    </div>
                   </div>
                 </div>
                 <div class="detail-row">
                   <div class="detail-item">
-                    <span class="detail-label">Email</span>
-                    <span class="detail-value">naveen8657@gmail.com</span>
+                    <span class="detail-icon" aria-hidden="true" data-icon="graduation-cap"></span>
+                    <div>
+                      <span class="detail-label">Education</span>
+                      <span class="detail-value">B.Tech, Electronics and Communication Engineering</span>
+                    </div>
                   </div>
                   <div class="detail-item">
-                    <span class="detail-label">Phone</span>
-                    <span class="detail-value">+91 995 955 9855</span>
+                    <span class="detail-icon" aria-hidden="true" data-icon="map-pin"></span>
+                    <div>
+                      <span class="detail-label">Location</span>
+                      <span class="detail-value">Hyderabad, India</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-row">
+                  <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true" data-icon="mail"></span>
+                    <div>
+                      <span class="detail-label">Email</span>
+                      <span class="detail-value">naveen8657@gmail.com</span>
+                    </div>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true" data-icon="phone"></span>
+                    <div>
+                      <span class="detail-label">Phone</span>
+                      <span class="detail-value">+91 995 955 9855</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="cta-section">
                 <a href="assets/Naveen-Resume.pdf" target="_blank" class="btn btn-primary">
-                  <i class="bi bi-download"></i>
+                  <span data-icon="download"></span>
                   Download Résumé
                 </a>
               </div>
@@ -240,8 +298,16 @@
                 <h4>WordPress</h4>
               </article>
               <article class="skill-card" data-cursor="pencil">
-                <span class="skill-card-icon"><i class="bi bi-universal-access" aria-hidden="true"></i></span>
+                <span class="skill-card-icon"><img src="assets/img/skills/wcag.svg" alt="" width="32" height="32"></span>
                 <h4>WCAG 2.1</h4>
+              </article>
+              <article class="skill-card" data-cursor="pencil">
+                <span class="skill-card-icon"><img src="assets/img/skills/vulnerability.svg" alt="" width="32" height="32"></span>
+                <h4>Vulnerability</h4>
+              </article>
+              <article class="skill-card" data-cursor="pencil">
+                <span class="skill-card-icon"><img src="assets/img/skills/sketch.svg" alt="" width="32" height="32"></span>
+                <h4>Sketch</h4>
               </article>
             </div>
           </div>
@@ -295,7 +361,7 @@
                 <h4>Flask</h4>
               </article>
               <article class="skill-card">
-                <span class="skill-card-icon"><i class="bi bi-hdd-network" aria-hidden="true"></i></span>
+                <span class="skill-card-icon"><img src="assets/img/skills/restapi.svg" alt="" width="32" height="32"></span>
                 <h4>REST APIs</h4>
               </article>
               <article class="skill-card">
@@ -331,8 +397,32 @@
                 <h4>Chart.js</h4>
               </article>
               <article class="skill-card">
-                <span class="skill-card-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
+                <span class="skill-card-icon"><img src="assets/img/skills/datatables.svg" alt="" width="32" height="32"></span>
                 <h4>DataTables</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/microservices.svg" alt="" width="32" height="32"></span>
+                <h4>Microservices</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/crossbrowser.svg" alt="" width="32" height="32"></span>
+                <h4>Cross-browser</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/responsive.svg" alt="" width="32" height="32"></span>
+                <h4>Responsive</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/sql.svg" alt="" width="32" height="32"></span>
+                <h4>SQL</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/postgresql.svg" alt="" width="32" height="32"></span>
+                <h4>PostgreSQL</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/unittest.svg" alt="" width="32" height="32"></span>
+                <h4>Unit testing</h4>
               </article>
             </div>
           </div>
@@ -362,12 +452,24 @@
                 <h4>Docker</h4>
               </article>
               <article class="skill-card">
-                <span class="skill-card-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
+                <span class="skill-card-icon"><img src="assets/img/skills/putty.svg" alt="" width="32" height="32"></span>
                 <h4>PuTTY</h4>
               </article>
               <article class="skill-card">
-                <span class="skill-card-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                <span class="skill-card-icon"><img src="assets/img/skills/cicd.svg" alt="" width="32" height="32"></span>
                 <h4>CI/CD</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/zohosprints.svg" alt="" width="32" height="32"></span>
+                <h4>Zoho Sprints</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/aws.svg" alt="" width="32" height="32"></span>
+                <h4>AWS</h4>
+              </article>
+              <article class="skill-card">
+                <span class="skill-card-icon"><img src="assets/img/skills/nvm.svg" alt="" width="32" height="32"></span>
+                <h4>NVM</h4>
               </article>
             </div>
           </div>
@@ -533,6 +635,8 @@
               <ul>
                 <li>Directed a design and development team delivering enterprise web applications, including
                   DigiScript and Advisor AI Chatbot.</li>
+                <li>Delivered internal KTech Products projects covering the company website, HR and administrative
+                  management modules, and onboarding.</li>
                 <li>Engineered responsive React interfaces and collaborated with backend teams on REST API integration,
                   accessibility, and performance.</li>
                 <li>Mentored junior developers in frontend fundamentals, responsive interface development, debugging,
@@ -587,6 +691,7 @@
                   <li data-filter=".filter-advisor-ai">Advisor AI</li>
                   <li data-filter=".filter-vector-docs">Vector Docs 360</li>
                   <li data-filter=".filter-oaap">OAAP</li>
+                  <li data-filter=".filter-ktech-internal">KTech Internal</li>
                   <li data-filter=".filter-ap-automation">AP Automation</li>
                   <!-- <li data-filter=".filter-mobilex">MobileX</li> -->
                 </ul>
@@ -615,8 +720,8 @@
                         <li>WCAG 2.1</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-digiscript.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/digiscript-small.jpg" class="glightbox project-preview" title="DigiScript preview">Preview</a>
+                        <a href="portfolio-details-digiscript.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/digiscript-small.jpg" class="glightbox project-preview" title="DigiScript preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -639,8 +744,8 @@
                         <li>Python backend support</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-campus-ai.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/campus-ai.jpg" class="glightbox project-preview" title="CampusIQ AI preview">Preview</a>
+                        <a href="portfolio-details-campus-ai.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/campus-ai.jpg" class="glightbox project-preview" title="CampusIQ AI preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -665,8 +770,8 @@
                         <li>Python Flask</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-advisor-ai.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/advisor-ai.jpg" class="glightbox project-preview" title="Advisor AI preview">Preview</a>
+                        <a href="portfolio-details-advisor-ai.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/advisor-ai.jpg" class="glightbox project-preview" title="Advisor AI preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -690,8 +795,8 @@
                         <li>Forms</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-vector-docs-360.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/vector-docs-360.jpg" class="glightbox project-preview" title="Vector Docs 360 preview">Preview</a>
+                        <a href="portfolio-details-vector-docs-360.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/vector-docs-360.jpg" class="glightbox project-preview" title="Vector Docs 360 preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -716,8 +821,33 @@
                         <li>WCAG 2.1</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-oaap.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/oaap-sbctc.jpg" class="glightbox project-preview" title="OAAP preview">Preview</a>
+                        <a href="portfolio-details-oaap.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/oaap-sbctc.jpg" class="glightbox project-preview" title="OAAP preview"><span data-icon="eye"></span> Preview</a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-ktech-internal">
+                  <article class="portfolio-wrap project-card">
+                    <a class="project-media" href="portfolio-details-ktech-internal.html">
+                      <img src="assets/img/portfolio/ktech-internal.svg?v=2" alt="KTech Products internal projects" loading="lazy">
+                    </a>
+                    <div class="project-body">
+                      <div class="project-kicker">
+                        <span class="category">KTech Products</span>
+                        <span>Internal projects</span>
+                      </div>
+                      <h3 class="project-title">Website, HR Admin and Onboarding</h3>
+                      <p>Internal KTech Products work covering the company website, HR and administrative management modules, and onboarding.</p>
+                      <ul class="project-stack">
+                        <li>Website</li>
+                        <li>HR and admin modules</li>
+                        <li>Onboarding</li>
+                      </ul>
+                      <div class="project-actions">
+                        <a href="portfolio-details-ktech-internal.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/ktech-internal.svg?v=2" class="glightbox project-preview" title="KTech internal projects preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -733,16 +863,16 @@
                         <span class="category">AP Automation</span>
                         <span>Application support</span>
                       </div>
-                      <h3 class="project-title">Essen and ACE Parking AP Portals</h3>
-                      <p>Frontend development and application support for Essen and ACE Parking automation portals, including UI enhancements and issue resolution.</p>
+                      <h3 class="project-title">Essen, ACE Parking and PHI AP Portals</h3>
+                      <p>Frontend development and application support for Essen, ACE Parking, and PHI automation portals, including UI enhancements and issue resolution.</p>
                       <ul class="project-stack">
-                        <li>Frontend support</li>
-                        <li>UI enhancements</li>
-                        <li>Troubleshooting</li>
+                        <li>Essen</li>
+                        <li>ACE Parking</li>
+                        <li>PHI</li>
                       </ul>
                       <div class="project-actions">
-                        <a href="portfolio-details-ap-automation.html" class="project-open">Open case study</a>
-                        <a href="assets/img/portfolio/ap-automation.jpg" class="glightbox project-preview" title="AP Automation preview">Preview</a>
+                        <a href="portfolio-details-ap-automation.html" class="project-open"><span data-icon="arrow-up-right"></span> Open case study</a>
+                        <a href="assets/img/portfolio/ap-automation.jpg" class="glightbox project-preview" title="AP Automation preview"><span data-icon="eye"></span> Preview</a>
                       </div>
                     </div>
                   </article>
@@ -801,18 +931,17 @@
 
                   <div class="info-item col-md-4">
                     <div class="icon-box bg-light">
-                      <i class="bi bi-geo-alt text-dark"></i>
+                      <span data-icon="map-pin"></span>
                     </div>
                     <div class="content">
                       <h4 class="text-white">Location</h4>
-                      <p class="text-white">Hyderabad</p>
-                      <p class="text-white">India</p>
+                      <p class="text-white location-line">Hyderabad, India</p>
                     </div>
                   </div>
 
                   <div class="info-item col-md-4">
                     <div class="icon-box bg-light">
-                      <i class="bi bi-telephone text-dark"></i>
+                      <span data-icon="phone"></span>
                     </div>
                     <div class="content">
                       <h4 class="text-white">Telephone</h4>
@@ -822,7 +951,7 @@
 
                   <div class="info-item col-md-4">
                     <div class="icon-box bg-light">
-                      <i class="bi bi-envelope text-dark"></i>
+                      <span data-icon="mail"></span>
                     </div>
                     <div class="content">
                       <h4 class="text-white">Email Address</h4>
@@ -851,7 +980,7 @@
                     <div class="error-message"></div>
                     <div class="sent-message">Your message has been sent. Thank you!</div>
 
-                    <button type="submit" class="btn">Submit Enquiry</button>
+                    <button type="submit" class="btn"><span data-icon="send"></span> Submit Enquiry</button>
                   </div>
 
                 </div>
@@ -873,8 +1002,7 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><span data-icon="arrow-up"></span></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
@@ -899,11 +1027,12 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <!-- Main JS Files -->
-  <script src="assets/js/sidebar.js?v=sticky1"></script>
-  <script src="assets/js/theme.js?v=sticky1"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/icons.js?v=nv2"></script>
+  <script src="assets/js/sidebar.js?v=nv9"></script>
+  <script src="assets/js/theme.js?v=nv9"></script>
+  <script src="assets/js/main.js?v=nv3"></script>
   <script src="assets/js/contact-form.js"></script>
-  <script src="assets/js/liquid.js?v=lightfix1"></script>
+  <script src="assets/js/liquid.js?v=nv5"></script>
 
 </body>
 

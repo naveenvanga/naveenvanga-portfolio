@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>DataTables</title>
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="#E67E22"/>
+  <rect x="7" y="8" width="18" height="16" rx="2" fill="#fff"/>
+  <path fill="#E67E22" d="M7 12h18v2.2H7zM13.4 14.2v9.8h-2.1v-9.8zm7.3 0v9.8h-2.1v-9.8z"/>
+  <path fill="#F4C27A" d="M7 8h18v4H7z"/>
+</svg>

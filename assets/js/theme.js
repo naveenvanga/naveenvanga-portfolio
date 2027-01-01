@@ -15,9 +15,9 @@
     const light = currentTheme() === "light";
     button.setAttribute("aria-pressed", light ? "true" : "false");
     button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
-    const icon = button.querySelector(".theme-toggle-icon i");
+    const icon = button.querySelector(".theme-toggle-icon");
     const label = button.querySelector(".theme-toggle-label");
-    if (icon) icon.className = light ? "bi bi-moon-stars" : "bi bi-sun";
+    if (icon && window.iconSvg) icon.innerHTML = window.iconSvg(light ? "moon" : "sun");
     if (label) label.textContent = light ? "Dark theme" : "Light theme";
   }
 
@@ -64,7 +64,7 @@
     overlay.style.setProperty("--reveal-x", x + "px");
     overlay.style.setProperty("--reveal-y", y + "px");
     overlay.style.setProperty("--reveal-size", size + "px");
-    overlay.style.setProperty("--reveal-color", theme === "light" ? "#f6f3ff" : "#05030b");
+    overlay.style.setProperty("--reveal-color", theme === "light" ? "#f3f8fc" : "#041526");
     overlay.classList.remove("is-active", "is-settling");
     void overlay.offsetWidth;
     overlay.classList.add("is-active");

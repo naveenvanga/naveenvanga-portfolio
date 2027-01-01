@@ -54,21 +54,21 @@
     const pointer = { x: window.innerWidth * 0.7, y: window.innerHeight * 0.35 };
     const follow = { x: pointer.x, y: pointer.y };
     const blobs = [
-      { x: 0.22, y: 0.28, r: 220, c: "rgba(139,108,255,0.55)", dx: 0.00018, dy: 0.00012 },
-      { x: 0.78, y: 0.22, r: 260, c: "rgba(62,224,208,0.38)", dx: 0.00014, dy: 0.0002 },
-      { x: 0.62, y: 0.74, r: 240, c: "rgba(255,92,171,0.32)", dx: 0.00016, dy: 0.00011 }
+      { x: 0.22, y: 0.28, r: 220, c: "rgba(29,78,216,0.55)", dx: 0.00018, dy: 0.00012 },
+      { x: 0.78, y: 0.22, r: 260, c: "rgba(14,165,233,0.38)", dx: 0.00014, dy: 0.0002 },
+      { x: 0.62, y: 0.74, r: 240, c: "rgba(20,184,166,0.32)", dx: 0.00016, dy: 0.00011 }
     ];
 
     window.addEventListener("themechange", (event) => {
       const light = event.detail && event.detail.theme === "light";
-      blobs[0].c = light ? "rgba(139,108,255,0.28)" : "rgba(139,108,255,0.55)";
-      blobs[1].c = light ? "rgba(62,224,208,0.22)" : "rgba(62,224,208,0.38)";
-      blobs[2].c = light ? "rgba(255,92,171,0.18)" : "rgba(255,92,171,0.32)";
+      blobs[0].c = light ? "rgba(29,78,216,0.28)" : "rgba(29,78,216,0.55)";
+      blobs[1].c = light ? "rgba(14,165,233,0.22)" : "rgba(14,165,233,0.38)";
+      blobs[2].c = light ? "rgba(20,184,166,0.18)" : "rgba(20,184,166,0.32)";
     });
     if (document.documentElement.classList.contains("light-theme")) {
-      blobs[0].c = "rgba(139,108,255,0.28)";
-      blobs[1].c = "rgba(62,224,208,0.22)";
-      blobs[2].c = "rgba(255,92,171,0.18)";
+      blobs[0].c = "rgba(29,78,216,0.28)";
+      blobs[1].c = "rgba(14,165,233,0.22)";
+      blobs[2].c = "rgba(20,184,166,0.18)";
     }
 
     function resize() {
@@ -83,7 +83,7 @@
     function drawBlob(x, y, radius, color) {
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
       gradient.addColorStop(0, color);
-      gradient.addColorStop(1, "rgba(5,3,11,0)");
+      gradient.addColorStop(1, "rgba(4,21,38,0)");
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -100,7 +100,7 @@
         const y = blob.y * window.innerHeight + Math.cos(time * blob.dy + index) * 54;
         drawBlob(x, y, blob.r, blob.c);
       });
-      drawBlob(follow.x, follow.y, 180, "rgba(139,108,255,0.22)");
+      drawBlob(follow.x, follow.y, 180, "rgba(29,78,216,0.22)");
       requestAnimationFrame(frame);
     }
 
@@ -115,6 +115,9 @@
 
   function startCursor() {
     if (!finePointer || reduceMotion || !cursorDot || !cursorRing || !window.gsap) return;
+    if (!cursorRing.querySelector(".cursor-nv")) {
+      cursorRing.insertAdjacentHTML("afterbegin", `<span class="cursor-nv" aria-hidden="true">NV</span>`);
+    }
     cursorRing.insertAdjacentHTML("beforeend", `
       <span class="cursor-glyph" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
@@ -139,11 +142,11 @@
         document.body.classList.add("cursor-text");
         return;
       }
-      if (target.closest("#about, #portfolio, .portfolio-details, .page-title, [data-cursor='pencil']")) {
+      if (target.closest("[data-cursor='pencil'], .project-media, .portfolio-details-slider, .about .detail-item")) {
         document.body.classList.add("cursor-pencil");
         return;
       }
-      if (target.closest("#skills, #experience, #career-walk, [data-cursor='code']")) {
+      if (target.closest("[data-cursor='code'], #skills .skill-card, #experience .experience-card, #career-walk")) {
         document.body.classList.add("cursor-code");
       }
     };
@@ -179,7 +182,7 @@
 
   function splitHeroTitle() {
     const title = document.querySelector(".hero-text h1");
-    if (!title || title.dataset.split === "true") return;
+    if (!title || title.dataset.split === "true" || title.classList.contains("code-title") || title.classList.contains("sketch-title")) return;
     const text = title.textContent.trim();
     title.dataset.split = "true";
     title.setAttribute("aria-label", text);
@@ -212,10 +215,10 @@
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro.from(".header .header-container", { x: -40, opacity: 0, duration: 0.8 })
         .from(".hero_title-tag", { y: 18, opacity: 0, duration: 0.5 }, "-=0.35")
-        .from(".hero-text h1 .char", { y: 40, opacity: 0, stagger: 0.028, duration: 0.55 }, "-=0.2")
+        .from(".hero-text h1 .char, .hero-text h1.sketch-title > span, .hero-text h1.sketch-title .sketch-stroke", { y: 40, opacity: 0, stagger: 0.028, duration: 0.55 }, "-=0.2")
         .from(".hero-role, .hero-text .description, .hero-actions", { y: 24, opacity: 0, stagger: 0.12, duration: 0.55 }, "-=0.25")
         .from(".liquid-portrait", { scale: 0.86, opacity: 0, duration: 0.9 }, "-=0.6")
-        .from(".skill-marquee", { opacity: 0, y: 16, duration: 0.5 }, "-=0.4");
+        .from(".skill-marquee, .cmd-panel", { opacity: 0, y: 16, duration: 0.5, stagger: 0.08 }, "-=0.4");
     }
 
     if (window.ScrollTrigger && !reduceMotion) {
@@ -283,7 +286,7 @@
     {
       year: "August 2022 – December 2026",
       title: "KTech Products · Senior UX Designer & UI Developer",
-      text: "Engineered responsive React interfaces and collaborated with backend teams on REST API integration, accessibility, and performance."
+      text: "Engineered responsive React interfaces, collaborated on REST API integration, accessibility, and performance, and delivered internal website, HR admin, and onboarding projects."
     },
     {
       year: "DigiScript",
@@ -298,7 +301,7 @@
     {
       year: "Now",
       title: "Senior Frontend Developer · UI/UX",
-      text: "More than eight years architecting enterprise web applications with React.js, JavaScript, Node.js, Python Flask, and accessible UI/UX, based in Hyderabad."
+      text: "More than eight years architecting enterprise web applications with React.js, JavaScript, Node.js, Python Flask, WCAG 2.1, and vulnerability review, based in Hyderabad."
     }
   ];
 

@@ -5,8 +5,9 @@
 
   function headerToggle() {
     document.querySelector('#header').classList.toggle('header-show');
-    headerToggleBtn.classList.toggle('bi-list');
-    headerToggleBtn.classList.toggle('bi-x');
+    const open = document.querySelector('#header').classList.contains('header-show');
+    if (window.iconSvg) headerToggleBtn.innerHTML = window.iconSvg(open ? 'x' : 'menu');
+    headerToggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   if (headerToggleBtn) {
     headerToggleBtn.addEventListener('click', headerToggle);
@@ -131,6 +132,11 @@
         });
         if (typeof aosInit === 'function') {
           aosInit();
+        }
+        if (window.ScrollTrigger) {
+          requestAnimationFrame(function () {
+            ScrollTrigger.refresh();
+          });
         }
       }, false);
     });

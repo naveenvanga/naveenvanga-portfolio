@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" rel="stylesheet">
 
@@ -29,7 +29,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=lightfix1" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv21" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
@@ -48,7 +48,7 @@
   <canvas id="liquid-canvas" aria-hidden="true"></canvas>
   <div class="liquid-grain" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-nv">NV</span></div>
 
   <div id="site-sidebar-root"></div>
 
@@ -56,14 +56,17 @@
 
     <!-- Page Title -->
     <div class="page-title dark-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Online Admissions Application Portal for SBCTC</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Online Admissions Application Portal for SBCTC</li>
-          </ol>
-        </nav>
+      <div class="container">
+        <a class="project-back" href="index.html#portfolio"><span data-icon="arrow-left" aria-hidden="true"></span> Back</a>
+        <div class="page-title-row">
+          <h1 class="mb-2 mb-lg-0">Online Admissions Application Portal for SBCTC</h1>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li class="current">Online Admissions Application Portal for SBCTC</li>
+            </ol>
+          </nav>
+        </div>
       </div>
     </div><!-- End Page Title -->
 
@@ -163,7 +166,7 @@
               <article class="case-panel">
                 <h2>Outcome</h2>
                 <p>The portal delivered a multi-role admissions experience for students and administrators. The work received client appreciation for SBCTC delivery.</p>
-                <a class="case-back" href="index.html#portfolio">Return to portfolio</a>
+                <a class="case-back" href="index.html#portfolio"><span data-icon="arrow-left" aria-hidden="true"></span> Back to portfolio</a>
               </article>
             </div>
           </div>
@@ -177,8 +180,7 @@
   </main>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><span data-icon="arrow-up"></span></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
@@ -199,10 +201,11 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="assets/js/sidebar.js?v=sticky1"></script>
-  <script src="assets/js/theme.js?v=sticky1"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/liquid.js?v=lightfix1"></script>
+  <script src="assets/js/icons.js?v=nv2"></script>
+  <script src="assets/js/sidebar.js?v=nv9"></script>
+  <script src="assets/js/theme.js?v=nv9"></script>
+  <script src="assets/js/main.js?v=nv3"></script>
+  <script src="assets/js/liquid.js?v=nv3"></script>
 
 </body>
 

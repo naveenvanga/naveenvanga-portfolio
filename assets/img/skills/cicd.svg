@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>CI/CD</title>
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="#2088FF"/>
+  <circle cx="10" cy="11" r="3.1" fill="#fff"/>
+  <circle cx="22" cy="11" r="3.1" fill="#fff"/>
+  <circle cx="16" cy="21.4" r="3.1" fill="#fff"/>
+  <path fill="none" stroke="#DBEAFE" stroke-width="1.8" d="M12.6 12.4 14.4 19M19.4 12.4 17.6 19M13.2 11h5.6"/>
+</svg>

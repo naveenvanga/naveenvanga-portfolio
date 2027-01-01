@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>AWS</title>
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="#232F3E"/>
+  <path d="M8.2 18.6c3.4 2.3 12.2 2.3 15.6 0" fill="none" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M21.6 17.4c.8.4 1.8 1 2.4 1.8" fill="none" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
+  <path fill="#fff" d="M9.4 15.6c.2-2.8 1.8-4.6 4.3-4.6 1.4 0 2.4.6 3 1.6.5-.9 1.4-1.6 2.8-1.6 2.3 0 3.6 1.6 3.7 3.8h-2.1c-.1-1.2-.7-1.9-1.7-1.9-.9 0-1.5.6-1.7 1.7h-2.1c-.2-1.2-.8-1.8-1.8-1.8-1.2 0-1.9.9-2 2.8H9.4Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>Zoho Sprints</title>
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="#E42527"/>
+  <rect x="7.5" y="8" width="17" height="16" rx="3" fill="#fff"/>
+  <path d="M10.4 12.2h11.2M10.4 16h8.4M10.4 19.8h6.2" stroke="#E42527" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="21.4" cy="19.6" r="2.3" fill="#F5C518"/>
+</svg>
