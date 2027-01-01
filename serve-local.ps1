@@ -17,6 +17,8 @@ $mime = @{
   ".pdf"  = "application/pdf"
   ".ico"  = "image/x-icon"
   ".json" = "application/json"
+  ".txt"  = "text/plain; charset=utf-8"
+  ".xml"  = "application/xml; charset=utf-8"
   ".woff" = "font/woff"
   ".woff2"= "font/woff2"
   ".ttf"  = "font/ttf"

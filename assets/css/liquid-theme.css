@@ -955,18 +955,59 @@ section,
   background: transparent;
 }
 
-.portfolio .isotope-filters li {
-  border-radius: 999px;
+:root .portfolio .isotope-filters li,
+:root .portfolio .portfolio-filters li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
-  margin-bottom: 8px;
-  transition: 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.04);
+  margin-bottom: 0;
+  transition:
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.portfolio .isotope-filters .filter-active,
-.portfolio .isotope-filters li:hover {
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.9), rgba(var(--ocean-rgb), 0.75));
+:root .portfolio .isotope-filters li::before,
+:root .portfolio .portfolio-filters li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.92), rgba(var(--ocean-rgb), 0.78));
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root .portfolio .isotope-filters .filter-active,
+:root .portfolio .isotope-filters li.filter-active,
+:root .portfolio .isotope-filters li:hover,
+:root .portfolio .portfolio-filters li.filter-active,
+:root .portfolio .portfolio-filters li:hover {
+  background: transparent;
+  background-color: transparent;
   color: #fff;
+  border-color: rgba(var(--ocean-rgb), 0.35);
+}
+
+:root .portfolio .isotope-filters li:hover,
+:root .portfolio .portfolio-filters li:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.18);
+}
+
+:root .portfolio .isotope-filters .filter-active::before,
+:root .portfolio .isotope-filters li.filter-active::before,
+:root .portfolio .isotope-filters li:hover::before,
+:root .portfolio .portfolio-filters li.filter-active::before,
+:root .portfolio .portfolio-filters li:hover::before {
+  opacity: 1;
 }
 
 .portfolio .portfolio-wrap {
@@ -1224,8 +1265,10 @@ section,
   width: 100%;
 }
 
-.portfolio .portfolio-wrap img {
-  height: 280px;
+:root .portfolio .portfolio-wrap img,
+:root .portfolio .project-media img,
+:root .portfolio .project-card img {
+  height: 168px;
 }
 
 .contact .contact-form .row {
@@ -1841,9 +1884,14 @@ section,
 .portfolio .project-media img,
 .portfolio .project-card img {
   width: 100%;
-  height: 220px;
+  height: 168px;
   object-fit: cover;
   display: block;
+}
+
+:root .portfolio .project-media img,
+:root .portfolio .project-card img {
+  height: 168px;
 }
 
 .portfolio .filter-ktech-internal .project-media img,
@@ -2091,6 +2139,22 @@ html.light-theme .portfolio .filters-wrapper {
   background: rgba(255, 255, 255, 0.78);
 }
 
+html.light-theme .portfolio .isotope-filters li,
+html.light-theme .portfolio .portfolio-filters li {
+  color: #16324a;
+  border-color: rgba(29, 78, 216, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+html.light-theme .portfolio .isotope-filters .filter-active,
+html.light-theme .portfolio .isotope-filters li.filter-active,
+html.light-theme .portfolio .isotope-filters li:hover,
+html.light-theme .portfolio .portfolio-filters li.filter-active,
+html.light-theme .portfolio .portfolio-filters li:hover {
+  color: #fff;
+}
+
 html.light-theme .about .bio-code {
   background: rgba(255, 255, 255, 0.86);
   color: #16324a;
@@ -2332,9 +2396,10 @@ html.light-theme .dark-background {
     grid-template-columns: 1fr;
   }
 
-  .portfolio .project-media img,
-  .portfolio .project-card img {
-    height: 200px;
+  :root .portfolio .portfolio-wrap img,
+  :root .portfolio .project-media img,
+  :root .portfolio .project-card img {
+    height: 152px;
   }
 }
 
@@ -3194,5 +3259,75 @@ html.light-theme .ppt-thumb {
   .skills .skill-card:hover {
     transform: none;
     transition: none;
+  }
+}
+
+.tech-orbit {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tech-orbit-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eef7ff;
+  box-shadow: 0 8px 18px rgba(2, 12, 24, 0.22);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.tech-orbit-icon img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.tech-orbit-icon.is-settled {
+  opacity: 0 !important;
+}
+
+html.light-theme .tech-orbit-icon {
+  background: #ffffff;
+  border: 1px solid rgba(29, 78, 216, 0.12);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.12);
+}
+
+body.tech-orbit-on #skills [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body.tech-orbit-on .skills .skill-card-icon img {
+  opacity: 0;
+}
+
+body.tech-orbit-on .skills .skill-card h4 {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+body.tech-orbit-on .skills .skill-card.is-icon-settled .skill-card-icon img,
+body.tech-orbit-on .skills .skill-card.is-icon-settled h4 {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-orbit {
+    display: none;
+  }
+
+  body.tech-orbit-on .skills .skill-card-icon img,
+  body.tech-orbit-on .skills .skill-card h4 {
+    opacity: 1;
+    transform: none;
   }
 }
