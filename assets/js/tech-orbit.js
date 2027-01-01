@@ -180,7 +180,7 @@
   function hitsHeaderControl(pose) {
     const box = boxAt(pose.x, pose.y, pose.size);
     const controls = headerControls().concat(
-      Array.from(document.querySelectorAll(".scroll-top.active, #scroll-top.active"))
+      Array.from(document.querySelectorAll(".scroll-top.active, #scroll-top.active, .whatsapp-widget, .whatsapp-launch, .whatsapp-panel"))
     );
     return controls.some(function (control) {
       const style = getComputedStyle(control);
@@ -920,10 +920,13 @@
       const viewW = document.documentElement.clientWidth || window.innerWidth;
       if (pose.x + pose.size > viewW - 3) pose.x = viewW - pose.size - 3;
       if (pose.x < 3) pose.x = 3;
-      const hideForControl = progress > 0.03 && hitsHeaderControl(pose);
       const onRail = pose.x >= rail.x - 10;
+      const widget = document.querySelector(".whatsapp-launch");
+      const widgetTop = widget ? widget.getBoundingClientRect().top - 8 : window.innerHeight;
+      const hideBelowWidget = onRail && pose.y + pose.size > widgetTop;
+      const hideForControl = progress > 0.03 && hitsHeaderControl(pose);
       const hideForContent = progress > 0.015 && !onRail && hitsContent(pose);
-      place(item, pose, hideForControl || hideForContent ? 0 : 1);
+      place(item, pose, hideForControl || hideForContent || hideBelowWidget ? 0 : 1);
     });
   }
 

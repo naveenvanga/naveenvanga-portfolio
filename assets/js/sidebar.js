@@ -71,4 +71,65 @@
   } else {
     mobileSidebar.addListener(placeThemeToggle);
   }
+
+  mountWhatsAppWidget();
+
+  function mountWhatsAppWidget() {
+    if (document.getElementById("whatsapp-widget")) return;
+
+    const chatUrl = "https://wa.me/919959559855?text=Hello%21%20I%27d%20like%20to%20discuss%20frontend%20and%20UI%2FUX%20work.%20This%20is%20a%20message%20from%20your%20portfolio%20site.";
+    const widget = document.createElement("div");
+    widget.id = "whatsapp-widget";
+    widget.className = "whatsapp-widget";
+    widget.innerHTML = `
+      <div class="whatsapp-panel" id="whatsapp-panel" hidden>
+        <div class="whatsapp-panel-head">
+          <div>
+            <strong>Naveen Vanga</strong>
+            <span>WhatsApp</span>
+          </div>
+          <button type="button" class="whatsapp-close" aria-label="Close WhatsApp chat">${svg("x")}</button>
+        </div>
+        <p>Hi, I am available for frontend and UI/UX work. Send a message and I will reply on WhatsApp.</p>
+        <a class="whatsapp-start" href="${chatUrl}" target="_blank" rel="noopener">Start chat</a>
+      </div>
+      <button type="button" class="whatsapp-launch" aria-expanded="false" aria-controls="whatsapp-panel" aria-label="Open WhatsApp chat">
+        ${svg("whatsapp")}
+      </button>`;
+
+    document.body.appendChild(widget);
+
+    const launch = widget.querySelector(".whatsapp-launch");
+    const panel = widget.querySelector(".whatsapp-panel");
+    const close = widget.querySelector(".whatsapp-close");
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      widget.classList.toggle("is-open", open);
+      launch.setAttribute("aria-expanded", open ? "true" : "false");
+      launch.setAttribute("aria-label", open ? "Close WhatsApp chat" : "Open WhatsApp chat");
+    }
+
+    launch.addEventListener("click", function () {
+      setOpen(panel.hidden);
+    });
+
+    close.addEventListener("click", function () {
+      setOpen(false);
+      launch.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        launch.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!panel.hidden && !widget.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+  }
 })();
