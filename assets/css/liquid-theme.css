@@ -3375,6 +3375,7 @@ body.index-page.tech-orbit-on .scroll-top {
   background: #eef7ff;
   box-shadow: 0 8px 18px rgba(2, 12, 24, 0.22);
   transform-origin: 50% 50%;
+  opacity: 0;
   will-change: transform, opacity;
 }
 
@@ -3687,6 +3688,8 @@ html.portrait-loading .hero-chip,
 html.portrait-loading #scroll-top,
 html.portrait-loading .whatsapp-widget,
 html.portrait-loading .tech-orbit,
+html.portrait-arriving .tech-orbit,
+html.hero-text-wait .tech-orbit,
 html.portrait-arriving .hero-text,
 html.portrait-arriving .skill-marquee,
 html.portrait-arriving .cmd-panel,
