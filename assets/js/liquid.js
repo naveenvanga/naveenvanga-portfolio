@@ -182,20 +182,37 @@
 
   function splitHeroTitle() {
     const title = document.querySelector(".hero-text h1");
-    if (!title || title.dataset.split === "true" || title.classList.contains("code-title") || title.classList.contains("sketch-title")) return;
-    const text = title.textContent.trim();
+    if (!title || title.dataset.split === "true") return;
+    if (title.classList.contains("code-title")) return;
+    const name = title.classList.contains("sketch-title") ? title.querySelector(".sketch-name") : title;
+    if (!name) return;
+    const text = name.textContent.trim();
     title.dataset.split = "true";
     title.setAttribute("aria-label", text);
-    title.innerHTML = text.split(/(\s+)/).map((part) => {
+    name.innerHTML = text.split(/(\s+)/).map((part) => {
       if (/^\s+$/.test(part)) return " ";
       const chars = Array.from(part).map((char) => `<span class="char" aria-hidden="true">${char}</span>`).join("");
       return `<span class="word">${chars}</span>`;
     }).join("");
   }
 
+  function splitHeroDescription() {
+    const description = document.querySelector(".hero-text .description");
+    if (!description || description.dataset.split === "true") return;
+    const text = description.textContent.trim().replace(/\s+/g, " ");
+    description.dataset.split = "true";
+    description.innerHTML = text.split(/(\s+)/).map((part) => {
+      if (/^\s+$/.test(part)) return " ";
+      return `<span class="word">${part}</span>`;
+    }).join("");
+  }
+
+  let roleTickerStarted = false;
+
   function startRoleTicker() {
     const role = document.querySelector(".hero-role .typed-role");
-    if (!role || typeof Typed === "undefined") return;
+    if (roleTickerStarted || !role || typeof Typed === "undefined") return;
+    roleTickerStarted = true;
     new Typed(role, {
       strings: ["Senior Frontend Developer", "React.js Specialist", "Python Flask Integrator", "UI/UX Practitioner", "Accessible Product Architect"],
       loop: true,
@@ -206,23 +223,46 @@
   }
 
   function startMotion() {
-    if (!window.gsap) return;
+    if (!window.gsap) {
+      document.documentElement.classList.remove("hero-text-wait");
+      startRoleTicker();
+      return;
+    }
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
     splitHeroTitle();
+    splitHeroDescription();
 
     if (!reduceMotion) {
-      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      intro.from(".header .header-container", { x: -40, opacity: 0, duration: 0.8 })
-        .from(".hero_title-tag", { y: 18, opacity: 0, duration: 0.5 }, "-=0.35")
-        .from(".hero-text h1 .char, .hero-text h1.sketch-title > span, .hero-text h1.sketch-title .sketch-stroke", { y: 40, opacity: 0, stagger: 0.028, duration: 0.55 }, "-=0.2")
-        .from(".hero-role, .hero-text .description, .hero-actions", { y: 24, opacity: 0, stagger: 0.12, duration: 0.55 }, "-=0.25")
-        .from(".liquid-portrait", { scale: 0.86, opacity: 0, duration: 0.9 }, "-=0.6")
-        .from(".skill-marquee, .cmd-panel", { opacity: 0, y: 16, duration: 0.5, stagger: 0.08 }, "-=0.4");
+      const intro = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        onComplete: startRoleTicker
+      });
+      const handedOff = document.documentElement.classList.contains("portrait-entered");
+      const heroButtons = gsap.utils.toArray(".hero-actions .btn");
+      gsap.set(heroButtons, { transition: "none" });
+      if (!handedOff) {
+        intro.from(".header .header-container", { x: -40, opacity: 0, duration: 0.8 });
+      }
+      intro.from(".hero_title-tag", { y: 22, opacity: 0, duration: 0.55 })
+        .from(".hero-text h1 .char", { y: 34, opacity: 0, stagger: 0.032, duration: 0.48 }, "-=0.12")
+        .from(".hero-text h1.sketch-title .sketch-stroke", { y: 10, opacity: 0, duration: 0.45 }, "-=0.18")
+        .from(".hero-role", { y: 18, opacity: 0, duration: 0.45 }, "-=0.12")
+        .from(".hero-text .description .word", { y: 14, opacity: 0, stagger: 0.014, duration: 0.34 }, "-=0.08")
+        .fromTo(heroButtons, { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.42, clearProps: "transform,opacity,y,transition" }, "-=0.12");
+      if (!handedOff) {
+        intro.from(".liquid-portrait", { scale: 0.86, opacity: 0, duration: 0.9 }, "-=0.6");
+      }
+      intro.from(".hero-chip", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
+        .from(".skill-marquee, .cmd-panel", { opacity: 0, y: 16, duration: 0.5, stagger: 0.08 }, "-=0.18");
+      document.documentElement.classList.remove("hero-text-wait");
+    } else {
+      document.documentElement.classList.remove("hero-text-wait");
+      startRoleTicker();
     }
 
     if (window.ScrollTrigger && !reduceMotion) {
-      gsap.utils.toArray(".section, .experience-card, .skills-category, .portfolio-item, .awards-wrap, .contact-form, .career-walk").forEach((el) => {
+      gsap.utils.toArray(".section:not(#hero), .experience-card, .skills-category, .portfolio-item, .awards-wrap, .contact-form, .career-walk").forEach((el) => {
         gsap.from(el, {
           y: 48,
           opacity: 0,
@@ -439,14 +479,25 @@
     ScrollTrigger.refresh();
   }
 
+  function startHomeMotion() {
+    startMotion();
+    startTilt();
+    startCareerWalk();
+  }
+
   window.addEventListener("load", () => {
     startLenis();
     startLiquidCanvas();
     startCursor();
     magneticButtons();
-    startRoleTicker();
-    startMotion();
-    startTilt();
-    startCareerWalk();
+    if (
+      document.documentElement.classList.contains("portrait-loading") ||
+      document.documentElement.classList.contains("portrait-arriving")
+    ) {
+      document.documentElement.classList.add("hero-text-wait");
+      document.addEventListener("portrait-entered", startHomeMotion, { once: true });
+    } else {
+      startHomeMotion();
+    }
   });
 })();

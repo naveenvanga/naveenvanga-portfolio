@@ -242,7 +242,7 @@
   }
 
   function samplePortrait(source) {
-    const maxSide = width < 340 ? 180 : 240;
+    const maxSide = width < 340 ? 112 : 148;
     const aspect = source.width / Math.max(source.height, 1);
     const sampleW = aspect >= 1 ? maxSide : Math.max(1, Math.round(maxSide * aspect));
     const sampleH = aspect >= 1 ? Math.max(1, Math.round(maxSide / aspect)) : maxSide;
@@ -424,13 +424,13 @@
 
   function show() {
     if (reduceMotion || !window.gsap) {
-      material.uniforms.uSize.value = 0.78;
+      material.uniforms.uSize.value = 0.92;
       material.uniforms.uRandom.value = 1.15;
       material.uniforms.uDepth.value = 2.2;
       draw();
       return;
     }
-    gsap.fromTo(material.uniforms.uSize, { value: 0.24 }, { value: 0.78, duration: 1 });
+    gsap.fromTo(material.uniforms.uSize, { value: 0.28 }, { value: 0.92, duration: 1 });
     gsap.to(material.uniforms.uRandom, { value: 1.2, duration: 1 });
     gsap.fromTo(material.uniforms.uDepth, { value: 22 }, { value: 2.4, duration: 1.4 });
   }
@@ -484,6 +484,12 @@
   window.addEventListener("pointermove", pointerFromEvent);
   window.addEventListener("pointerdown", pointerFromEvent);
   window.addEventListener("resize", function () {
+    if (!renderer) return;
+    resize();
+    draw();
+  });
+
+  document.addEventListener("portrait-entered", function () {
     if (!renderer) return;
     resize();
     draw();

@@ -24,7 +24,7 @@
   function applyTheme(theme) {
     root.classList.toggle("light-theme", theme === "light");
     try {
-      localStorage.setItem(storageKey, theme);
+      localStorage.setItem(storageKey, theme === "light" ? "light" : "dark");
     } catch (error) {}
     syncToggle();
     window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: theme } }));
@@ -86,6 +86,10 @@
     const rect = button.getBoundingClientRect();
     transitionTo(next, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
   });
+
+  try {
+    if (localStorage.getItem(storageKey) !== "light") localStorage.setItem(storageKey, "dark");
+  } catch (error) {}
 
   syncToggle();
 })();

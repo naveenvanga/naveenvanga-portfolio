@@ -1007,6 +1007,17 @@
     });
   }
 
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start);
+  function bootOrbit() {
+    if (
+      document.documentElement.classList.contains("portrait-loading") ||
+      document.documentElement.classList.contains("portrait-arriving")
+    ) {
+      document.addEventListener("portrait-entered", start, { once: true });
+      return;
+    }
+    start();
+  }
+
+  if (document.readyState === "complete") bootOrbit();
+  else window.addEventListener("load", bootOrbit);
 })();

@@ -93,7 +93,7 @@ h1, h2, h3, h4, h5, h6 {
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 10000;
+  z-index: 100000;
   border-radius: 999px;
   transform: translate(-50%, -50%);
 }
@@ -597,7 +597,8 @@ section,
   white-space: nowrap;
 }
 
-.hero .hero-text h1 .char {
+.hero .hero-text h1 .char,
+.hero .hero-text .description .word {
   display: inline-block;
 }
 
@@ -2578,6 +2579,16 @@ html.light-theme .cursor-ring {
   background: rgba(29, 78, 216, 0.42);
 }
 
+html.light-theme .portrait-loader-name,
+html.light-theme .portrait-loader-title {
+  text-shadow: 0 2px 16px rgba(243, 248, 252, 0.92);
+}
+
+html.light-theme.portrait-loading .portrait-loader-copy,
+html.light-theme.portrait-arriving .portrait-loader-copy {
+  background: none;
+}
+
 html.light-theme .about .stat-item,
 html.light-theme .about .detail-item,
 html.light-theme .contact .info-item,
@@ -3569,5 +3580,199 @@ html.light-theme .whatsapp-close {
 
   .scroll-top.active {
     bottom: 80px !important;
+  }
+}
+
+html.portrait-loading,
+html.portrait-arriving {
+  overflow: hidden;
+}
+
+html.portrait-loading body,
+html.portrait-arriving body {
+  overflow: hidden;
+}
+
+html.portrait-loading #preloader,
+html.portrait-arriving #preloader {
+  display: none;
+}
+
+.portrait-loader {
+  display: none;
+}
+
+html.portrait-loading .portrait-loader,
+html.portrait-arriving .portrait-loader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(14, 165, 233, 0.16), transparent 46%),
+    var(--background-color);
+  pointer-events: none;
+}
+
+.portrait-loader-copy {
+  display: none;
+}
+
+html.portrait-loading .portrait-loader-copy,
+html.portrait-arriving .portrait-loader-copy {
+  display: block;
+  position: fixed;
+  left: 6vw;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  width: min(38vw, 540px);
+  z-index: 99993;
+  padding: 0;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(calc(-50% + 10px));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  background: none;
+}
+
+html.portrait-ready .portrait-loader-copy {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.portrait-loader-name {
+  margin: 0;
+  font-family: var(--sketch-font);
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1;
+  color: var(--heading-color);
+  text-shadow: 0 2px 18px rgba(4, 21, 38, 0.88);
+}
+
+.portrait-loader-title {
+  margin: 8px 0 0;
+  font-family: var(--heading-font);
+  font-size: clamp(14px, 1.6vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  text-shadow: 0 2px 14px rgba(4, 21, 38, 0.8);
+}
+
+html.portrait-arriving .portrait-loader {
+  background: transparent;
+  transition: background 0.7s ease;
+}
+
+html.portrait-arriving .portrait-loader-copy {
+  opacity: 0;
+  transform: translateY(calc(-50% + 8px));
+}
+
+.portrait-slot {
+  width: min(100%, 400px);
+  aspect-ratio: 748 / 819;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.portrait-loading .header,
+html.portrait-loading .hero-text,
+html.portrait-loading .skill-marquee,
+html.portrait-loading .cmd-panel,
+html.portrait-loading .hero-chip,
+html.portrait-loading #scroll-top,
+html.portrait-loading .whatsapp-widget,
+html.portrait-loading .tech-orbit,
+html.portrait-arriving .hero-text,
+html.portrait-arriving .skill-marquee,
+html.portrait-arriving .cmd-panel,
+html.portrait-arriving .hero-chip,
+html.hero-text-wait .hero-text,
+html.hero-text-wait .skill-marquee,
+html.hero-text-wait .cmd-panel,
+html.hero-text-wait .hero-chip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.portrait-loading .hero-visual,
+html.portrait-arriving .hero-visual {
+  perspective: none;
+}
+
+html.portrait-arriving,
+html.portrait-arriving body,
+html.portrait-arriving .main,
+html.portrait-arriving #hero,
+html.portrait-arriving .hero-content,
+html.portrait-arriving .container,
+html.portrait-arriving .hero-layout,
+html.portrait-arriving .hero-visual {
+  overflow: visible;
+}
+
+html.portrait-loading .liquid-portrait,
+html.portrait-arriving .liquid-portrait.is-flip {
+  position: fixed;
+  z-index: 99991;
+  margin: 0;
+  transform: none;
+}
+
+html.portrait-loading .liquid-portrait {
+  left: auto;
+  right: 2vw;
+  top: 1vh;
+  width: 60.84vw;
+  height: auto;
+  transform: none;
+}
+
+html.portrait-loading .liquid-portrait .hero-chip,
+html.portrait-arriving .liquid-portrait .hero-chip {
+  opacity: 0;
+}
+
+@media (max-width: 991px) {
+  .portrait-slot {
+    width: min(72vw, 300px);
+  }
+
+  html.portrait-loading .liquid-portrait {
+    right: 1.5vw;
+    top: 50%;
+    width: min(63.18vw, calc(70.2vh * 748 / 819), calc((100vw - 42vw) * 0.9));
+    transform: translateY(-50%);
+  }
+
+  html.portrait-loading .portrait-loader-copy,
+  html.portrait-arriving .portrait-loader-copy {
+    left: 4vw;
+    width: 40vw;
+    padding: 0;
+  }
+
+  html.portrait-loading .portrait-loader-name,
+  html.portrait-arriving .portrait-loader-name {
+    font-size: clamp(26px, 7.2vw, 36px);
+  }
+
+  html.portrait-loading .portrait-loader-title,
+  html.portrait-arriving .portrait-loader-title {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-loader,
+  .portrait-loader-copy,
+  .portrait-slot {
+    display: none !important;
   }
 }

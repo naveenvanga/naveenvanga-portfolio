@@ -74,10 +74,16 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/liquid-theme.css?v=nv54" rel="stylesheet">
+  <link href="assets/css/liquid-theme.css?v=nv70" rel="stylesheet">
   <script>
     try {
       if (localStorage.getItem("naveen-theme") === "light") document.documentElement.classList.add("light-theme");
+      else document.documentElement.classList.remove("light-theme");
+    } catch (error) {}
+    try {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("portrait-loading");
+      }
     } catch (error) {}
   </script>
 
@@ -1086,6 +1092,12 @@ naveen8657@gmail.com · 9959559855 · Hyderabad, India</code></pre>
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><span data-icon="arrow-up"></span></a>
 
+  <div class="portrait-loader" id="portrait-loader"></div>
+  <div class="portrait-loader-copy" id="portrait-loader-copy">
+    <p class="portrait-loader-name">Naveen Vanga</p>
+    <p class="portrait-loader-title">Senior Frontend Developer</p>
+  </div>
+
   <!-- Preloader -->
   <div id="preloader"></div>
 
@@ -1113,13 +1125,14 @@ naveen8657@gmail.com · 9959559855 · Hyderabad, India</code></pre>
   <!-- Main JS Files -->
   <script src="assets/js/icons.js?v=nv2"></script>
   <script src="assets/js/sidebar.js?v=nv11"></script>
-  <script src="assets/js/theme.js?v=nv9"></script>
+  <script src="assets/js/theme.js?v=nv10"></script>
   <script src="assets/js/main.js?v=nv3"></script>
   <script src="assets/js/contact-form.js"></script>
   <script src="assets/js/cmd-terminal.js?v=nv4"></script>
-  <script src="assets/js/liquid.js?v=nv5"></script>
-  <script src="assets/js/particle-portrait.js?v=nv29"></script>
-  <script src="assets/js/tech-orbit.js?v=nv63"></script>
+  <script src="assets/js/liquid.js?v=nv8"></script>
+  <script src="assets/js/portrait-loader.js?v=nv33"></script>
+  <script src="assets/js/particle-portrait.js?v=nv31"></script>
+  <script src="assets/js/tech-orbit.js?v=nv64"></script>
 
 </body>
 
